@@ -1,6 +1,17 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import {
+  InsertUser,
+  users,
+  careerApplications,
+  InsertCareerApplication,
+  contactSubmissions,
+  InsertContactSubmission,
+  internshipApplications,
+  InsertInternshipApplication,
+  workshopRegistrations,
+  InsertWorkshopRegistration,
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +100,58 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Career Applications
+export async function createCareerApplication(data: InsertCareerApplication) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(careerApplications).values(data);
+  return result;
+}
+
+export async function getCareerApplications() {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.select().from(careerApplications).orderBy(careerApplications.createdAt);
+}
+
+// Contact Submissions
+export async function createContactSubmission(data: InsertContactSubmission) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(contactSubmissions).values(data);
+  return result;
+}
+
+export async function getContactSubmissions() {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.select().from(contactSubmissions).orderBy(contactSubmissions.createdAt);
+}
+
+// Internship Applications
+export async function createInternshipApplication(data: InsertInternshipApplication) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(internshipApplications).values(data);
+  return result;
+}
+
+export async function getInternshipApplications() {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.select().from(internshipApplications).orderBy(internshipApplications.createdAt);
+}
+
+// Workshop Registrations
+export async function createWorkshopRegistration(data: InsertWorkshopRegistration) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(workshopRegistrations).values(data);
+  return result;
+}
+
+export async function getWorkshopRegistrations() {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.select().from(workshopRegistrations).orderBy(workshopRegistrations.createdAt);
+}

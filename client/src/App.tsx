@@ -1,38 +1,62 @@
+import { useState } from 'react';
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
 
-function Router() {
-  // make sure to consider if you need authentication for certain routes
-  return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
-
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
+// Pages
+import Home from "@/pages/Home";
+import Services from "@/pages/Services";
+import About from "@/pages/About";
+import Internship from "@/pages/Internship";
+import Workshop from "@/pages/Workshop";
+import Careers from "@/pages/Careers";
+import Contact from "@/pages/Contact";
 
 function App() {
+  const [activeSection, setActiveSection] = useState('home');
+
+  const handleNavigate = (section: string) => {
+    setActiveSection(section);
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const renderSection = () => {
+    switch (activeSection) {
+      case 'home':
+        return <Home onNavigate={handleNavigate} />;
+      case 'services':
+        return <Services onNavigate={handleNavigate} />;
+      case 'about':
+        return <About onNavigate={handleNavigate} />;
+      case 'internship':
+        return <Internship onNavigate={handleNavigate} />;
+      case 'workshop':
+        return <Workshop onNavigate={handleNavigate} />;
+      case 'careers':
+        return <Careers onNavigate={handleNavigate} />;
+      case 'contact':
+        return <Contact onNavigate={handleNavigate} />;
+      default:
+        return <Home onNavigate={handleNavigate} />;
+    }
+  };
+
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <div className="flex flex-col min-h-screen">
+            <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+            <main className="flex-1">
+              {renderSection()}
+            </main>
+            <Footer />
+          </div>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
