@@ -6,6 +6,7 @@ import { CheckCircle2, Clock, Award, Briefcase } from 'lucide-react';
 import { useState } from 'react';
 import { trpc } from '@/lib/trpc';
 import { toast } from 'sonner';
+import InternshipTimeline from '@/components/InternshipTimeline';
 
 interface InternshipProps {
   onNavigate: (section: string) => void;
@@ -128,6 +129,13 @@ export default function Internship({ onNavigate }: InternshipProps) {
               </Card>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Timeline */}
+      <section className="py-20 bg-background">
+        <div className="container">
+          <InternshipTimeline />
         </div>
       </section>
 
