@@ -27,6 +27,7 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
     { id: 'internship', label: 'INTERNSHIP' },
     { id: 'workshop', label: 'WORKSHOP' },
     { id: 'careers', label: 'CAREERS' },
+    { id: 'promotions', label: 'PROMOTIONS' },
     { id: 'contact', label: 'CONTACT' },
   ];
 

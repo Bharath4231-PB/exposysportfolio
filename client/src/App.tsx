@@ -14,6 +14,7 @@ import Internship from "@/pages/Internship";
 import Workshop from "@/pages/Workshop";
 import Careers from "@/pages/Careers";
 import Contact from "@/pages/Contact";
+import Promotions from "@/pages/Promotions";
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -40,6 +41,8 @@ function App() {
         return <Careers onNavigate={handleNavigate} />;
       case 'contact':
         return <Contact onNavigate={handleNavigate} />;
+      case 'promotions':
+        return <Promotions onNavigate={handleNavigate} />;
       default:
         return <Home onNavigate={handleNavigate} />;
     }
