@@ -10,12 +10,16 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "@/pages/Home";
 import Services from "@/pages/Services";
 import About from "@/pages/About";
+import AboutUs from "@/pages/AboutUs";
 import Internship from "@/pages/Internship";
 import Workshop from "@/pages/Workshop";
 import Careers from "@/pages/Careers";
 import Contact from "@/pages/Contact";
 import Promotions from "@/pages/Promotions";
 import ServiceAI from "@/pages/ServiceAI";
+import ServiceWeb from "@/pages/ServiceWeb";
+import ServiceSoftware from "@/pages/ServiceSoftware";
+import ServiceOutsource from "@/pages/ServiceOutsource";
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -33,7 +37,7 @@ function App() {
       case 'services':
         return <Services onNavigate={handleNavigate} />;
       case 'about':
-        return <About onNavigate={handleNavigate} />;
+        return <AboutUs onNavigate={handleNavigate} />;
       case 'internship':
         return <Internship onNavigate={handleNavigate} />;
       case 'workshop':
@@ -46,6 +50,16 @@ function App() {
         return <Promotions onNavigate={handleNavigate} />;
       case 'service-ai':
         return <ServiceAI onNavigate={handleNavigate} />;
+      case 'service-web':
+        return <ServiceWeb onNavigate={handleNavigate} />;
+      case 'service-software':
+        return <ServiceSoftware onNavigate={handleNavigate} />;
+      case 'service-outsource':
+        return <ServiceOutsource onNavigate={handleNavigate} />;
+      case 'about-team':
+        return <AboutUs onNavigate={handleNavigate} />;
+      case 'about-board':
+        return <AboutUs onNavigate={handleNavigate} />;
       default:
         return <Home onNavigate={handleNavigate} />;
     }
