@@ -6,10 +6,13 @@ import { Mail, Phone, MapPin, Send } from 'lucide-react';
 import { useState } from 'react';
 import { trpc } from '@/lib/trpc';
 import { toast } from 'sonner';
+import { MapView } from '@/components/Map';
 
 interface ContactProps {
   onNavigate: (section: string) => void;
 }
+
+
 
 export default function Contact({ onNavigate }: ContactProps) {
   const [formData, setFormData] = useState({
@@ -91,9 +94,9 @@ export default function Contact({ onNavigate }: ContactProps) {
                   className="block"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
-                  <Card className="p-8 border-border hover:border-accent transition-all-smooth hover:shadow-lg hover:-translate-y-2 text-center cursor-pointer">
-                    <div className="mb-4 p-3 bg-accent/10 w-fit rounded-lg mx-auto">
-                      <Icon className="text-accent" size={32} />
+                  <Card className="p-8 glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2 text-center cursor-pointer group">
+                    <div className="mb-4 p-3 bg-accent/10 w-fit rounded-lg mx-auto group-hover:bg-accent/20 transition-colors">
+                      <Icon className="text-accent group-hover:scale-110 transition-transform" size={32} />
                     </div>
                     <h3 className="text-xl font-bold mb-2">{info.title}</h3>
                     <p className="text-muted-foreground">{info.value}</p>
@@ -103,13 +106,27 @@ export default function Contact({ onNavigate }: ContactProps) {
             })}
           </div>
 
-          {/* Map Placeholder */}
-          <div className="mb-16 rounded-xl overflow-hidden border border-border h-96 bg-card flex items-center justify-center">
-            <div className="text-center">
-              <MapPin className="mx-auto mb-4 text-accent" size={48} />
-              <p className="text-muted-foreground">Map integration coming soon</p>
-            </div>
+          {/* Map Section */}
+          <div className="mb-16 rounded-xl overflow-hidden glass-lg h-96 shadow-lg animate-fade-in-up">
+            <MapView
+              className="w-full h-full"
+              initialCenter={{ lat: 13.0827, lng: 80.2707 }}
+              initialZoom={15}
+              onMapReady={(map: any) => {
+                // Add marker for company location
+                if (window.google && window.google.maps) {
+                  new window.google.maps.Marker({
+                    position: { lat: 13.0827, lng: 80.2707 },
+                    map: map,
+                    title: 'Exposys Data Labs',
+                  });
+                }
+              }}
+            />
           </div>
+          <p className="text-center text-muted-foreground mb-16 text-sm animate-fade-in-up">
+            📍 Exposys Data Labs, Singanayakanahalli, Yelahanka, Bengaluru
+          </p>
         </div>
       </section>
 
@@ -117,7 +134,7 @@ export default function Contact({ onNavigate }: ContactProps) {
       <section className="py-20 bg-card">
         <div className="container max-w-2xl">
           <h2 className="text-4xl font-bold mb-12 text-center">Send us a Message</h2>
-          <Card className="p-8 border-border">
+          <Card className="p-8 glass-lg">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -193,7 +210,7 @@ export default function Contact({ onNavigate }: ContactProps) {
               <Button
                 type="submit"
                 size="lg"
-                className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
+                className="w-full glass-lg hover:glass-glow text-accent-foreground bg-accent hover:bg-accent/90"
                 disabled={submitContact.isPending}
               >
                 <Send className="mr-2" size={20} />

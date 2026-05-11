@@ -64,19 +64,19 @@ export default function About({ onNavigate }: AboutProps) {
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4 animate-fade-in-right">
-              <Card className="p-6 text-center border-border hover:border-accent transition-colors">
+              <Card className="p-6 text-center glass-lg hover-glass transition-colors">
                 <div className="text-4xl font-bold text-accent mb-2">{Math.round(stats.projects)}</div>
                 <p className="text-muted-foreground">Projects Completed</p>
               </Card>
-              <Card className="p-6 text-center border-border hover:border-accent transition-colors">
+              <Card className="p-6 text-center glass-lg hover-glass transition-colors">
                 <div className="text-4xl font-bold text-accent mb-2">{Math.round(stats.team)}</div>
                 <p className="text-muted-foreground">Team Members</p>
               </Card>
-              <Card className="p-6 text-center border-border hover:border-accent transition-colors">
+              <Card className="p-6 text-center glass-lg hover-glass transition-colors">
                 <div className="text-4xl font-bold text-accent mb-2">{Math.round(stats.clients)}</div>
                 <p className="text-muted-foreground">Happy Clients</p>
               </Card>
-              <Card className="p-6 text-center border-border hover:border-accent transition-colors">
+              <Card className="p-6 text-center glass-lg hover-glass transition-colors">
                 <div className="text-4xl font-bold text-accent mb-2">{stats.experience.toFixed(1)}+</div>
                 <p className="text-muted-foreground">Years Experience</p>
               </Card>
@@ -89,7 +89,7 @@ export default function About({ onNavigate }: AboutProps) {
       <section className="py-20 bg-card">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
-            <div className="p-8 bg-background border border-border rounded-xl hover:border-accent transition-all-smooth">
+            <div className="p-8 glass-lg hover-glass rounded-xl transition-all-smooth">
               <div className="mb-4 p-3 bg-accent/10 w-fit rounded-lg">
                 <Target className="text-accent" size={32} />
               </div>
@@ -98,7 +98,7 @@ export default function About({ onNavigate }: AboutProps) {
                 To tap and train the best brainpower to solve real-world challenges through innovation and technology.
               </p>
             </div>
-            <div className="p-8 bg-background border border-border rounded-xl hover:border-accent transition-all-smooth">
+            <div className="p-8 glass-lg hover-glass rounded-xl transition-all-smooth">
               <div className="mb-4 p-3 bg-accent/10 w-fit rounded-lg">
                 <Lightbulb className="text-accent" size={32} />
               </div>
@@ -107,7 +107,7 @@ export default function About({ onNavigate }: AboutProps) {
                 To be a global leader in AI, data science, and emerging technologies that transform businesses and society.
               </p>
             </div>
-            <div className="p-8 bg-background border border-border rounded-xl hover:border-accent transition-all-smooth">
+            <div className="p-8 glass-lg hover-glass rounded-xl transition-all-smooth">
               <div className="mb-4 p-3 bg-accent/10 w-fit rounded-lg">
                 <Users className="text-accent" size={32} />
               </div>
@@ -128,7 +128,7 @@ export default function About({ onNavigate }: AboutProps) {
             {team.map((member, index) => (
               <Card
                 key={index}
-                className="p-8 border-border hover:border-accent transition-all-smooth hover:shadow-lg"
+                className="p-8 glass-lg hover-glass transition-all-smooth hover:shadow-lg"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className="w-16 h-16 bg-accent/20 rounded-full mb-4 flex items-center justify-center">

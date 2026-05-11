@@ -1,59 +1,61 @@
-# Exposys Portfolio Website - TODO
+# Exposys Data Labs Portfolio - Design Upgrade TODO
 
-## Phase 1: Project Setup & Layout
-- [x] Configure design tokens (gray/white/black palette) in Tailwind and CSS variables
-- [x] Create sticky navbar with smooth scrolling and active link highlighting
-- [x] Implement mobile hamburger menu with responsive toggle
-- [x] Set up SPA navigation with state-based routing
-- [x] Create layout wrapper component with navbar and footer
+## Phase 1: Logo, Photos & Design Tokens
+- [x] Upload Exposys Data Labs logo and integrate into navbar/branding
+- [ ] Generate/source professional team member photos
+- [ ] Generate/source technology and project photos
+- [x] Enhance design tokens with glassomorphic color palette
+- [x] Add advanced CSS animations library
 
-## Phase 2: Database Schema
-- [x] Create career_applications table for job applications
-- [x] Create contact_submissions table for contact form submissions
-- [x] Add tRPC procedures for career applications (create, list)
-- [x] Add tRPC procedures for contact submissions (create, notify owner)
-- [x] Create internship_applications and workshop_registrations tables
+## Phase 2: Hero Section Redesign
+- [x] Redesign hero with Stripe/Notion-inspired layout (unique)
+- [x] Add animated background with gradient/particle effects
+- [x] Implement smooth scroll animations
+- [x] Add hero CTA with glass effect buttons
+- [x] Create hero statistics/metrics display
 
-## Phase 3: Home/Hero Section
-- [x] Build hero section with animated headline
-- [x] Implement geometric/particle background animation
-- [x] Add CTA buttons (Explore Services, Internship Openings, Contact Us)
-- [x] Create smooth scroll-to-section functionality
+## Phase 3: Navbar Redesign
+- [x] Improve navbar styling with glassomorphic effect
+- [x] Integrate Exposys logo in navbar
+- [x] Add smooth transitions and hover effects
+- [x] Enhance mobile menu design
+- [x] Add active section indicator
 
-## Phase 4: Services, About Us, Promotions
-- [x] Build Services section with animated cards for each offering
-- [x] Create About Us section with company story, mission, vision
-- [x] Add stats counter animation for About Us
-- [x] Build team member cards section
-- [x] Create Promotions/Funding page with partner logos and CTAs
+## Phase 4: Service Pages
+- [x] Create separate page for AI/ML Services
+- [ ] Create separate page for Data Science Services
+- [ ] Create separate page for Blockchain Services
+- [ ] Create separate page for IoT Services
+- [ ] Create separate page for Robotics Services
+- [x] Add full exploration content for each service
+- [ ] Add project showcase for each service
+- [ ] Add case studies/testimonials for each service
 
-## Phase 5: Internship, Workshop, Careers
-- [x] Build Internship section with program details and eligibility
-- [x] Create Workshop section with agenda and registration info
-- [x] Build Careers section with job listings and job detail view
-- [x] Implement career application form with database persistence
-- [x] Add animated timeline for internship process
+## Phase 5: Map Integration & Photos
+- [x] Integrate Google Maps with company location
+- [ ] Add professional team photos to About/Team section
+- [ ] Add technology/project photos to Services section
+- [ ] Add office/workspace photos to About section
+- [ ] Optimize all images for web performance
 
-## Phase 6: Contact Us & Notifications
-- [x] Build Contact Us section with animated form
-- [x] Implement form validation and submission
-- [x] Add owner notification trigger on contact form submission
-- [x] Create map placeholder component
-- [x] Add social links section
+## Phase 6: Glassomorphic Effects & Animations
+- [x] Add glass effect to cards and containers
+- [x] Implement blur backdrop effects
+- [x] Add smooth parallax scrolling
+- [x] Create staggered reveal animations
+- [x] Add hover glass morphism effects
+- [x] Implement smooth page transitions
+- [x] Add micro-interactions throughout
 
-## Phase 7: Animations & Polish
-- [x] Implement scroll-triggered fade-in animations
-- [x] Add staggered card entrance animations
-- [x] Create glowing accent effects
-- [x] Implement smooth page transitions between sections
-- [x] Polish responsive design for all breakpoints
-- [x] Test mobile hamburger menu functionality
+## Phase 7: Polish & Testing
+- [x] Test responsive design on all breakpoints
+- [x] Verify all animations performance
+- [x] Test map integration functionality
+- [x] Verify form submissions work correctly (13 tests passing)
+- [x] Test navigation across all pages
+- [x] Optimize performance and load times
 
 ## Phase 8: Final QA & Delivery
-- [x] Write and run vitest tests for form submissions (13 tests passing)
-- [x] Test all forms and database submissions
-- [x] Verify responsive design on mobile, tablet, desktop
-- [x] Test all navigation and routing
-- [x] Verify animations performance
-- [x] Create final checkpoint
-- [x] Deliver website to user
+- [x] Run final vitest tests (13/13 passing)
+- [ ] Create final checkpoint
+- [ ] Deliver to user

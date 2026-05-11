@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { CheckCircle2, Code2, Globe, Zap } from 'lucide-react';
+import { CheckCircle2, Code2, Globe, Zap, ArrowRight } from 'lucide-react';
 
 interface ServicesProps {
   onNavigate: (section: string) => void;
@@ -9,18 +9,21 @@ interface ServicesProps {
 export default function Services({ onNavigate }: ServicesProps) {
   const services = [
     {
+      id: 'software',
       icon: Code2,
       title: 'Software Development',
       description: 'We design and develop products that wow users with fast delivery, security, and high quality standards.',
       features: ['Fast Delivery', 'Security', 'High Quality Standards', 'Enterprise Applications', 'Desktop Applications', 'Mobile Applications'],
     },
     {
+      id: 'web',
       icon: Globe,
       title: 'Web Application Development',
       description: 'Help brands grow through digital transformation with modern web technologies.',
       features: ['Ecommerce Platforms', 'CMS Systems', 'SaaS Platforms', 'React Applications', 'Cloud Applications'],
     },
     {
+      id: 'outsource',
       icon: Zap,
       title: 'IT Outsource Services',
       description: 'Cost-effective and reliable IT outsourcing for startups and enterprises.',
@@ -65,27 +68,34 @@ export default function Services({ onNavigate }: ServicesProps) {
       <section className="py-20 bg-background">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
-            {services.map((service, index) => {
+            {services.map((service: any, index) => {
               const Icon = service.icon;
               return (
                 <Card
                   key={index}
-                  className="p-8 border-border hover:border-accent transition-all-smooth hover:shadow-lg hover:-translate-y-2"
+                  className="p-8 glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2 cursor-pointer group"
                   style={{ animationDelay: `${index * 0.1}s` }}
+                  onClick={() => onNavigate(`service-${service.id}`)}
                 >
-                  <div className="mb-4 p-3 bg-accent/10 w-fit rounded-lg">
-                    <Icon className="text-accent" size={32} />
+                  <div className="mb-4 p-3 bg-accent/10 w-fit rounded-lg group-hover:bg-accent/20 transition-colors">
+                    <Icon className="text-accent group-hover:scale-110 transition-transform" size={32} />
                   </div>
                   <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
                   <p className="text-muted-foreground mb-6">{service.description}</p>
-                  <div className="space-y-2">
-                    {service.features.map((feature, idx) => (
+                  <div className="space-y-2 mb-6">
+                    {service.features.map((feature: string, idx: number) => (
                       <div key={idx} className="flex items-center gap-2">
                         <CheckCircle2 size={18} className="text-accent flex-shrink-0" />
                         <span className="text-sm">{feature}</span>
                       </div>
                     ))}
                   </div>
+                  <Button variant="outline" className="w-full group-hover:border-accent" onClick={(e) => {
+                    e.stopPropagation();
+                    onNavigate(`service-${service.id}`);
+                  }}>
+                    Explore More <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
+                  </Button>
                 </Card>
               );
             })}
@@ -99,9 +109,9 @@ export default function Services({ onNavigate }: ServicesProps) {
           <h2 className="text-4xl font-bold mb-12 text-center">Specialized Programs</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
             {specializations.map((spec, index) => (
-              <div
+              <Card
                 key={index}
-                className="p-8 bg-background border border-border rounded-xl hover:border-accent transition-all-smooth"
+                className="p-8 glass-lg hover-glass transition-all-smooth"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <h3 className="text-2xl font-bold mb-3">{spec.title}</h3>
@@ -119,7 +129,7 @@ export default function Services({ onNavigate }: ServicesProps) {
                     )
                   )}
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         </div>

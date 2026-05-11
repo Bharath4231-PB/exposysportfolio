@@ -38,31 +38,38 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
   return (
     <nav
-      className={`sticky top-0 z-50 w-full transition-all-smooth ${
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         isScrolled
-          ? 'bg-background/95 backdrop-blur-sm border-b border-border shadow-sm'
-          : 'bg-background'
+          ? 'glass shadow-lg'
+          : 'bg-background/80 backdrop-blur-sm'
       }`}
     >
-      <div className="container flex items-center justify-between h-16">
-        {/* Logo */}
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center">
-            <span className="text-accent-foreground font-bold text-sm">ED</span>
+      <div className="container flex items-center justify-between h-20">
+        {/* Logo & Brand */}
+        <div className="flex items-center gap-3 group cursor-pointer" onClick={() => handleNavClick('home')}>
+          <div className="relative w-10 h-10">
+            <img
+              src="/manus-storage/exposys-logo_15c422b6.jpg"
+              alt="Exposys Data Labs"
+              className="w-full h-full object-contain rounded-lg transition-transform group-hover:scale-110"
+            />
           </div>
-          <span className="font-bold text-lg hidden sm:inline">Exposys</span>
+          <div className="hidden sm:flex flex-col">
+            <span className="font-bold text-lg leading-tight">Exposys</span>
+            <span className="text-xs font-semibold text-accent">Data Labs</span>
+          </div>
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-2">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => handleNavClick(item.id)}
-              className={`px-3 py-2 text-sm font-medium transition-colors rounded-md ${
+              className={`px-4 py-2 text-sm font-semibold transition-all duration-300 rounded-lg ${
                 activeSection === item.id
-                  ? 'bg-accent text-accent-foreground'
-                  : 'text-foreground hover:bg-muted'
+                  ? 'bg-accent text-accent-foreground shadow-lg'
+                  : 'text-foreground hover:glass hover:shadow-md'
               }`}
             >
               {item.label}
@@ -73,25 +80,25 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors"
+          className="lg:hidden p-2 hover:glass rounded-lg transition-all duration-300"
           aria-label="Toggle menu"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
-      {/* Mobile Navigation */}
+      {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden border-t border-border bg-background animate-fade-in-down">
-          <div className="container py-4 flex flex-col gap-2">
+        <div className="lg:hidden glass border-t border-border animate-fade-in-down">
+          <div className="container py-4 space-y-2">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className={`w-full text-left px-4 py-3 rounded-md font-medium transition-colors ${
+                className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-300 font-medium ${
                   activeSection === item.id
                     ? 'bg-accent text-accent-foreground'
-                    : 'text-foreground hover:bg-muted'
+                    : 'text-foreground hover:glass'
                 }`}
               >
                 {item.label}
