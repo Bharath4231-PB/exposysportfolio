@@ -34,17 +34,17 @@ export default function ServiceAI({ onNavigate }: ServiceAIProps) {
     {
       title: 'Predictive Maintenance',
       description: 'Predict equipment failures before they happen, reducing downtime by 40%.',
-      image: 'placeholder-1',
+      image: '/manus-storage/ai-project-showcase_842537c9.png',
     },
     {
       title: 'Customer Intelligence',
       description: 'Understand customer behavior and personalize experiences at scale.',
-      image: 'placeholder-2',
+      image: '/manus-storage/data-science-project_93d3bffe.png',
     },
     {
       title: 'Fraud Detection',
       description: 'Real-time anomaly detection to protect your business from fraud.',
-      image: 'placeholder-3',
+      image: '/manus-storage/team-collaboration_b58c5e18.png',
     },
   ];
 

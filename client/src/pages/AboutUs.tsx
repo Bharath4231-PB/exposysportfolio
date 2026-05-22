@@ -12,13 +12,13 @@ export default function AboutUs({ onNavigate }: AboutUsProps) {
       name: 'Y Vishnuvardhan',
       role: 'Founder & CEO',
       bio: 'Visionary leader with expertise in AI, Data Science, and Enterprise Solutions. IIT Alumni driving innovation in technology.',
-      image: '👔',
+      image: '/manus-storage/team-member-ceo_532b50fb.png',
     },
     {
       name: 'Srinivas C Reddy',
       role: 'Co Founder',
       bio: 'Technology strategist with deep expertise in enterprise solutions and business transformation. NIT Alumni.',
-      image: '💼',
+      image: '/manus-storage/team-member-cofounder_8e9249d0.png',
     },
   ];
 

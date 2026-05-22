@@ -31,6 +31,21 @@ export default function Services({ onNavigate }: ServicesProps) {
     },
   ];
 
+  const serviceShowcases = [
+    {
+      title: 'AI & Machine Learning',
+      image: '/manus-storage/ai-project-showcase_842537c9.png',
+    },
+    {
+      title: 'Data Science & Analytics',
+      image: '/manus-storage/data-science-project_93d3bffe.png',
+    },
+    {
+      title: 'Web Development',
+      image: '/manus-storage/web-development-showcase_f21f8258.png',
+    },
+  ];
+
   const specializations = [
     {
       title: 'Internship Program',
@@ -99,6 +114,33 @@ export default function Services({ onNavigate }: ServicesProps) {
                 </Card>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Project Showcase */}
+      <section className="py-20 bg-background">
+        <div className="container">
+          <h2 className="text-4xl font-bold mb-12 text-center">Project Showcase</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
+            {serviceShowcases.map((showcase, index) => (
+              <Card
+                key={index}
+                className="overflow-hidden glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2 cursor-pointer group"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="h-64 overflow-hidden bg-gradient-to-br from-accent/10 to-accent/5">
+                  <img
+                    src={showcase.image}
+                    alt={showcase.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-bold">{showcase.title}</h3>
+                </div>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
