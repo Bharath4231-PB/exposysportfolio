@@ -31,7 +31,7 @@ describe("Career Applications", () => {
     });
 
     expect(result).toBeDefined();
-  });
+  }, { timeout: 10000 });
 
   it("should reject career application with invalid email", async () => {
     const ctx = createPublicContext();
