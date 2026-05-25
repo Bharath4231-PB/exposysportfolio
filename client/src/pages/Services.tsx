@@ -48,20 +48,19 @@ export default function Services({ onNavigate }: ServicesProps) {
 
   const specializations = [
     {
-      title: 'Internship Program',
-      description: 'Comprehensive internship with real-time projects, mentorship, and placement opportunities.',
-      duration: '1 Week – 6 Months',
-      benefits: ['Internship Certificate', 'Real Time Projects', 'Placement Opportunity', 'Industry Exposure', 'Guidance from Experts'],
-    },
-    {
-      title: 'Training Programs',
-      description: 'Industry-leading courses in emerging technologies.',
-      courses: ['Python with Machine Learning', 'Python with NLP', 'Python with AI', 'Data Science', 'Java/J2EE', 'Web Development', 'Chatbot Development'],
-    },
-    {
       title: 'Research & Development',
       description: 'Innovative solutions for startups and enterprises.',
       offerings: ['Domain Hosting', 'Ecommerce Development', 'Mobile App Development', 'Quality Analysis', 'Strategic Digital Marketing', 'Maintenance and Support'],
+    },
+    {
+      title: 'AI & Machine Learning',
+      description: 'Cutting-edge AI and ML solutions for intelligent automation.',
+      offerings: ['Computer Vision', 'Natural Language Processing', 'Predictive Analytics', 'Chatbots', 'Recommendation Systems', 'Deep Learning Models'],
+    },
+    {
+      title: 'Data Science & Analytics',
+      description: 'Transform your data into actionable insights.',
+      offerings: ['Data Analysis', 'Business Intelligence', 'Data Visualization', 'Big Data Processing', 'Data Mining', 'Predictive Modeling'],
     },
   ];
 
@@ -153,16 +152,13 @@ export default function Services({ onNavigate }: ServicesProps) {
             {specializations.map((spec, index) => (
               <Card
                 key={index}
-                className="p-8 glass-lg hover-glass transition-all-smooth"
+                className="p-8 glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <h3 className="text-2xl font-bold mb-3">{spec.title}</h3>
                 <p className="text-muted-foreground mb-6">{spec.description}</p>
-                {'duration' in spec && (
-                  <p className="text-sm font-semibold text-accent mb-4">Duration: {spec.duration}</p>
-                )}
                 <div className="space-y-2">
-                  {('benefits' in spec ? spec.benefits : 'courses' in spec ? spec.courses : (spec as any).offerings).map(
+                  {(spec as any).offerings.map(
                     (item: string, idx: number) => (
                       <div key={idx} className="flex items-center gap-2">
                         <div className="w-2 h-2 bg-accent rounded-full" />
@@ -184,23 +180,13 @@ export default function Services({ onNavigate }: ServicesProps) {
           <p className="text-lg mb-8 opacity-90 max-w-2xl mx-auto">
             Choose the service that best fits your needs and let's build something amazing together.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              size="lg"
-              className="bg-accent-foreground text-accent hover:bg-accent-foreground/90"
-              onClick={() => onNavigate('contact')}
-            >
-              Contact Us
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-accent-foreground text-accent-foreground hover:bg-accent-foreground/10"
-              onClick={() => onNavigate('internship')}
-            >
-              Join Our Internship
-            </Button>
-          </div>
+          <Button
+            size="lg"
+            className="bg-accent-foreground text-accent hover:bg-accent-foreground/90"
+            onClick={() => onNavigate('contact')}
+          >
+            Contact Us
+          </Button>
         </div>
       </section>
     </div>
