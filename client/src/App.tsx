@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import LoadingScreen from "@/components/LoadingScreen";
+import AdvancedLoader from "@/components/AdvancedLoader";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
@@ -23,6 +23,14 @@ import ServiceOutsource from "@/pages/ServiceOutsource";
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleNavigate = (section: string) => {
     setActiveSection(section);
@@ -65,17 +73,19 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
-        <LoadingScreen />
-        <TooltipProvider>
-          <Toaster />
-          <div className="flex flex-col min-h-screen">
-            <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
-            <main className="flex-1">
-              {renderSection()}
-            </main>
-            <Footer />
-          </div>
-        </TooltipProvider>
+        <AdvancedLoader isLoading={isLoading} />
+        {!isLoading && (
+          <TooltipProvider>
+            <Toaster />
+            <div className="flex flex-col min-h-screen">
+              <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+              <main className="flex-1">
+                {renderSection()}
+              </main>
+              <Footer />
+            </div>
+          </TooltipProvider>
+        )}
       </ThemeProvider>
     </ErrorBoundary>
   );
