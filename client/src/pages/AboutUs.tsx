@@ -7,18 +7,48 @@ interface AboutUsProps {
 }
 
 export default function AboutUs({ onNavigate }: AboutUsProps) {
-  const boardMembers = [
+  const teamMembers = [
     {
       name: 'Y Vishnuvardhan',
       role: 'Founder & CEO',
       bio: 'Visionary leader with expertise in AI, Data Science, and Enterprise Solutions. IIT Alumni driving innovation in technology.',
-      image: '/manus-storage/team-member-ceo_532b50fb.png',
+      image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/team-member-1-KRriMb49dhKn8gjpBUSKmJ.webp',
     },
     {
       name: 'Srinivas C Reddy',
       role: 'Co Founder',
       bio: 'Technology strategist with deep expertise in enterprise solutions and business transformation. NIT Alumni.',
-      image: '/manus-storage/team-member-cofounder_8e9249d0.png',
+      image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/team-member-2-FS6GHu44bRXv3enVBdzpi9.webp',
+    },
+    {
+      name: 'Rajesh Kumar',
+      role: 'Lead AI/ML Engineer',
+      bio: 'Expert in machine learning and deep learning. Passionate about building scalable AI solutions for enterprise clients.',
+      image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/team-member-3-Kq56mSVGoMY2cmwUk4KEBC.webp',
+    },
+    {
+      name: 'Priya Sharma',
+      role: 'Product Manager',
+      bio: 'Strategic thinker focused on delivering innovative products. Experienced in agile methodologies and user-centric design.',
+      image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/team-member-4-EayKDJVhCDhoChSKJVb2VG.webp',
+    },
+    {
+      name: 'Arjun Singh',
+      role: 'DevOps Engineer',
+      bio: 'Cloud infrastructure specialist with expertise in AWS and Kubernetes. Ensures seamless deployment and scaling.',
+      image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/team-member-5-7M5qMpyFuFiP6R7ywXUkYf.webp',
+    },
+    {
+      name: 'Neha Patel',
+      role: 'UX/UI Designer',
+      bio: 'Creative designer passionate about user experience. Specializes in creating intuitive and beautiful interfaces.',
+      image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/team-member-6-AsLAce8PVpdB5F3Z8pkRmp.webp',
+    },
+    {
+      name: 'Vikram Desai',
+      role: 'Project Manager',
+      bio: 'Experienced project manager with 15+ years in IT industry. Ensures projects are delivered on time and within budget.',
+      image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/team-member-7-TPWWtx9MbMvZX8gqCuPEpE.webp',
     },
   ];
 
@@ -109,98 +139,81 @@ export default function AboutUs({ onNavigate }: AboutUsProps) {
       <section className="py-24 bg-card">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
-            <div className="p-8 glass-lg hover-glass rounded-xl transition-all-smooth animate-fade-in-up">
+            <Card className="p-8 glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2">
               <div className="mb-4 p-3 bg-accent/10 w-fit rounded-lg">
                 <Target className="text-accent" size={32} />
               </div>
               <h3 className="text-2xl font-bold mb-3">Our Mission</h3>
               <p className="text-muted-foreground">
-                To tap and train the best brainpower to solve real-world challenges through innovation and technology.
+                To deliver innovative technology solutions that empower businesses to achieve their goals and transform their operations.
               </p>
-            </div>
+            </Card>
 
-            <div className="p-8 glass-lg hover-glass rounded-xl transition-all-smooth animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+            <Card className="p-8 glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2" style={{ animationDelay: '0.1s' }}>
               <div className="mb-4 p-3 bg-accent/10 w-fit rounded-lg">
                 <Lightbulb className="text-accent" size={32} />
               </div>
               <h3 className="text-2xl font-bold mb-3">Our Vision</h3>
               <p className="text-muted-foreground">
-                To be a global leader in AI, data science, and emerging technologies that transform businesses and society.
+                To be the leading technology partner for businesses worldwide, known for innovation, quality, and customer success.
               </p>
-            </div>
+            </Card>
 
-            <div className="p-8 glass-lg hover-glass rounded-xl transition-all-smooth animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+            <Card className="p-8 glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2" style={{ animationDelay: '0.2s' }}>
               <div className="mb-4 p-3 bg-accent/10 w-fit rounded-lg">
                 <Users className="text-accent" size={32} />
               </div>
               <h3 className="text-2xl font-bold mb-3">Our Values</h3>
               <p className="text-muted-foreground">
-                Innovation, excellence, integrity, and collaboration in everything we do.
+                Innovation, integrity, excellence, and customer-centricity guide everything we do and how we work.
               </p>
-            </div>
+            </Card>
           </div>
         </div>
       </section>
 
-      {/* Executive Board Section */}
+      {/* Team Section */}
       <section className="py-24 bg-background">
         <div className="container">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 animate-fade-in-up">Our Team</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-              Our Core Team Members are prestigious alumni of IIT and NIT
+            <h2 className="text-5xl font-bold mb-4">Our Core Team</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Meet the talented professionals driving innovation at Exposys Data Labs
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto mb-16 stagger-children">
-            {boardMembers.map((member, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 stagger-children">
+            {teamMembers.map((member, idx) => (
               <Card
                 key={idx}
-                className="p-8 glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2 animate-fade-in-up"
-                style={{ animationDelay: `${idx * 0.1}s` }}
+                className="overflow-hidden glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2 group"
+                style={{ animationDelay: `${idx * 0.05}s` }}
               >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center text-4xl flex-shrink-0">
-                    {member.image}
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold">{member.name}</h3>
-                    <p className="text-accent font-semibold">{member.role}</p>
-                  </div>
+                <div className="h-48 overflow-hidden bg-gradient-to-br from-accent/10 to-accent/5">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
                 </div>
-                <p className="text-muted-foreground mb-6">{member.bio}</p>
-                <div className="flex gap-3">
-                  <button className="p-2 hover:bg-accent/10 rounded-lg transition-colors">
-                    <Linkedin size={20} className="text-accent" />
-                  </button>
-                  <button className="p-2 hover:bg-accent/10 rounded-lg transition-colors">
-                    <Twitter size={20} className="text-accent" />
-                  </button>
+                <div className="p-5">
+                  <h3 className="text-lg font-bold mb-1">{member.name}</h3>
+                  <p className="text-sm font-semibold text-accent mb-3">{member.role}</p>
+                  <p className="text-sm text-muted-foreground mb-4 line-clamp-2">{member.bio}</p>
+                  <div className="flex gap-2">
+                    <button className="p-2 hover:bg-accent/10 rounded-lg transition-colors">
+                      <Linkedin size={16} className="text-accent" />
+                    </button>
+                    <button className="p-2 hover:bg-accent/10 rounded-lg transition-colors">
+                      <Twitter size={16} className="text-accent" />
+                    </button>
+                    <button className="p-2 hover:bg-accent/10 rounded-lg transition-colors">
+                      <Mail size={16} className="text-accent" />
+                    </button>
+                  </div>
                 </div>
               </Card>
             ))}
-          </div>
-
-          {/* Contact Board Members */}
-          <div className="max-w-2xl mx-auto glass-lg p-12 rounded-2xl text-center animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            <h3 className="text-2xl font-bold mb-4">Contact Our Board Members</h3>
-            <p className="text-muted-foreground mb-6">
-              For inquiries, partnerships, or business opportunities, reach out to our leadership team.
-            </p>
-            <div className="flex items-center justify-center gap-2 mb-6">
-              <Mail className="text-accent" size={24} />
-              <a href="mailto:hr@exposysdata.com" className="text-xl font-semibold text-accent hover:text-accent/80 transition-colors">
-                hr@exposysdata.com
-              </a>
-            </div>
-            <Button
-              size="lg"
-              className="glass-lg hover:glass-glow"
-              onClick={() => window.location.href = 'mailto:hr@exposysdata.com'}
-            >
-              Send Email
-              <ArrowRight className="ml-2" size={20} />
-            </Button>
           </div>
         </div>
       </section>
@@ -208,49 +221,51 @@ export default function AboutUs({ onNavigate }: AboutUsProps) {
       {/* Focus Areas */}
       <section className="py-24 bg-card">
         <div className="container">
-          <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">Our Focus Areas</h2>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 stagger-children">
+          <h2 className="text-4xl font-bold text-center mb-12">Our Focus Areas</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {focusAreas.map((area, idx) => (
-              <Card
+              <div
                 key={idx}
-                className="p-6 glass-lg hover-glass text-center animate-fade-in-up"
+                className="p-4 glass-lg hover:bg-accent/10 transition-all-smooth rounded-lg text-center cursor-pointer hover:-translate-y-1"
                 style={{ animationDelay: `${idx * 0.05}s` }}
               >
-                <p className="font-semibold">{area}</p>
-              </Card>
+                <p className="font-semibold text-foreground">{area}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-r from-accent via-accent/80 to-accent text-accent-foreground">
+      {/* Contact Board Members */}
+      <section className="py-24 bg-background">
         <div className="container text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 animate-fade-in-up">
-            Ready to Work With Us?
-          </h2>
-          <p className="text-lg mb-12 max-w-2xl mx-auto opacity-90 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-            Let's discuss how we can help transform your business with innovative technology solutions.
+          <h2 className="text-4xl font-bold mb-6">Contact Our Leadership</h2>
+          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Have questions or want to discuss partnership opportunities? Reach out to our team.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            <Button
-              size="lg"
-              className="bg-accent-foreground text-accent hover:bg-accent-foreground/90 px-8 py-6 text-lg"
-              onClick={() => onNavigate('contact')}
-            >
-              Get in Touch
-              <ArrowRight className="ml-2" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-accent-foreground text-accent-foreground hover:bg-accent-foreground/10 px-8 py-6 text-lg"
-              onClick={() => onNavigate('careers')}
-            >
-              Join Our Team
-            </Button>
+          <div className="inline-flex items-center gap-3 glass-lg px-8 py-4 rounded-full">
+            <Mail className="text-accent" size={24} />
+            <a href="mailto:hr@exposysdata.com" className="text-lg font-semibold text-accent hover:underline">
+              hr@exposysdata.com
+            </a>
           </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-accent to-accent/80 text-white">
+        <div className="container text-center">
+          <h2 className="text-4xl font-bold mb-6">Ready to Work With Us?</h2>
+          <p className="text-lg mb-8 opacity-90 max-w-2xl mx-auto">
+            Let's collaborate to bring your vision to life with cutting-edge technology solutions.
+          </p>
+          <Button
+            size="lg"
+            className="bg-white text-accent hover:bg-white/90"
+            onClick={() => onNavigate('contact')}
+          >
+            Get in Touch <ArrowRight className="ml-2" size={20} />
+          </Button>
         </div>
       </section>
     </div>

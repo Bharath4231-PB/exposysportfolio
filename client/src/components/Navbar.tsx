@@ -53,8 +53,7 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
         { label: 'Software Development', action: 'service-software' },
         { label: 'Web Application Development', action: 'service-web' },
         { label: 'IT Outsource Services', action: 'service-outsource' },
-        { label: 'Internships', action: 'internship' },
-        { label: 'Training', action: 'workshop' },
+        { label: 'AI/ML Solutions', action: 'service-ai' },
       ],
     },
     {

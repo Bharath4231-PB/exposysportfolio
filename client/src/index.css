@@ -44,39 +44,39 @@
 }
 
 :root {
-  --primary: oklch(0.235 0.015 65);
+  --primary: #4BB8FA;
   --primary-foreground: oklch(1 0 0);
-  --sidebar-primary: oklch(0.235 0.015 65);
+  --sidebar-primary: #4BB8FA;
   --sidebar-primary-foreground: oklch(1 0 0);
-  --chart-1: oklch(0.3 0.01 65);
-  --chart-2: oklch(0.4 0.01 65);
-  --chart-3: oklch(0.5 0.01 65);
-  --chart-4: oklch(0.6 0.01 65);
-  --chart-5: oklch(0.7 0.01 65);
+  --chart-1: #4BB8FA;
+  --chart-2: #3BA8E8;
+  --chart-3: #2B98D8;
+  --chart-4: #1B88C8;
+  --chart-5: #0B78B8;
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(0.98 0.001 286.375);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.85 0.01 65);
-  --secondary-foreground: oklch(0.235 0.015 65);
-  --muted: oklch(0.7 0.005 65);
-  --muted-foreground: oklch(0.5 0.01 65);
-  --accent: oklch(0.235 0.015 65);
-  --accent-foreground: oklch(1 0 0);
+  --background: #F8FBFF;
+  --foreground: #1A2332;
+  --card: #FFFFFF;
+  --card-foreground: #1A2332;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A2332;
+  --secondary: #E8F4FF;
+  --secondary-foreground: #1A2332;
+  --muted: #D0E8F8;
+  --muted-foreground: #4A6B8A;
+  --accent: #4BB8FA;
+  --accent-foreground: #FFFFFF;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.95 0.002 286.32);
-  --ring: oklch(0.235 0.015 65);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.235 0.015 65);
-  --sidebar-accent-foreground: oklch(1 0 0);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.235 0.015 65);
+  --border: #E0F0FF;
+  --input: #F0F8FF;
+  --ring: #4BB8FA;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1A2332;
+  --sidebar-accent: #4BB8FA;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #E0F0FF;
+  --sidebar-ring: #4BB8FA;
 }
 
 .dark {
@@ -473,3 +473,181 @@
   .slide-fade-in {
     animation: slideInLeft 0.8s ease-out, fadeInUp 0.8s ease-out;
   }
+
+
+/* Netflix Loading Animation */
+@keyframes netflix-load {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes netflix-bars {
+  0% {
+    height: 10px;
+  }
+  50% {
+    height: 40px;
+  }
+  100% {
+    height: 10px;
+  }
+}
+
+@keyframes netflix-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.netflix-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #F8FBFF 0%, #E8F4FF 100%);
+}
+
+.netflix-bar {
+  width: 4px;
+  height: 10px;
+  background: #4BB8FA;
+  border-radius: 2px;
+  animation: netflix-bars 0.8s ease-in-out infinite;
+}
+
+.netflix-bar:nth-child(1) { animation-delay: 0s; }
+.netflix-bar:nth-child(2) { animation-delay: 0.1s; }
+.netflix-bar:nth-child(3) { animation-delay: 0.2s; }
+.netflix-bar:nth-child(4) { animation-delay: 0.3s; }
+.netflix-bar:nth-child(5) { animation-delay: 0.4s; }
+
+.netflix-text {
+  position: absolute;
+  bottom: 50px;
+  font-size: 14px;
+  color: #4BB8FA;
+  font-weight: 600;
+  animation: netflix-fade-in 1s ease-in-out;
+}
+
+/* Particle Loader */
+@keyframes particle-float {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.particle-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+}
+
+.particle {
+  width: 6px;
+  height: 6px;
+  background: #4BB8FA;
+  border-radius: 50%;
+  animation: particle-float 1.2s ease-in-out infinite;
+}
+
+.particle:nth-child(1) { animation-delay: 0s; }
+.particle:nth-child(2) { animation-delay: 0.2s; }
+.particle:nth-child(3) { animation-delay: 0.4s; }
+
+/* Skeleton Loader */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #E8F4FF 25%, #F0F8FF 50%, #E8F4FF 75%);
+  background-size: 1000px 100%;
+  animation: skeleton-loading 2s infinite;
+  border-radius: 8px;
+}
+
+.skeleton-text {
+  height: 16px;
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.skeleton-image {
+  height: 200px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* Enhanced animations */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-animate {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes float-smooth {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-smooth {
+  animation: float-smooth 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(75, 184, 250, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(75, 184, 250, 0.6);
+  }
+}
+
+.glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}

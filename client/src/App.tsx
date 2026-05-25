@@ -3,6 +3,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import LoadingScreen from "@/components/LoadingScreen";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
@@ -11,8 +12,7 @@ import Home from "@/pages/Home";
 import Services from "@/pages/Services";
 import About from "@/pages/About";
 import AboutUs from "@/pages/AboutUs";
-import Internship from "@/pages/Internship";
-import Workshop from "@/pages/Workshop";
+// Internship and Workshop removed
 import Careers from "@/pages/Careers";
 import Contact from "@/pages/Contact";
 import Promotions from "@/pages/Promotions";
@@ -38,10 +38,7 @@ function App() {
         return <Services onNavigate={handleNavigate} />;
       case 'about':
         return <AboutUs onNavigate={handleNavigate} />;
-      case 'internship':
-        return <Internship onNavigate={handleNavigate} />;
-      case 'workshop':
-        return <Workshop onNavigate={handleNavigate} />;
+
       case 'careers':
         return <Careers onNavigate={handleNavigate} />;
       case 'contact':
@@ -68,6 +65,7 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
+        <LoadingScreen />
         <TooltipProvider>
           <Toaster />
           <div className="flex flex-col min-h-screen">
