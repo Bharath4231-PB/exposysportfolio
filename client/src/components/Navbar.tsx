@@ -95,9 +95,7 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
   return (
     <nav
-      className={`sticky top-0 z-50 w-full transition-all duration-300 border-b border-border/40 ${
-        isScrolled ? 'glass shadow-lg' : 'bg-background/80 backdrop-blur-xl'
-      }`}
+      className={`sticky top-0 z-50 transition-all duration-300 bg-white shadow-md`}
     >
       <div className="container">
         <div className="flex items-center justify-between h-20">
@@ -131,10 +129,10 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
                       handleNavClick(item.action);
                     }
                   }}
-                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1 whitespace-nowrap ${
+                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1 whitespace-nowrap border-2 ${
                     isActive(item.action)
-                      ? 'bg-accent text-accent-foreground'
-                      : 'text-foreground hover:bg-accent/10'
+                      ? 'bg-accent text-white border-accent'
+                      : 'text-foreground border-transparent hover:border-accent/30 hover:bg-accent/5'
                   }`}
                 >
                   {item.label}
@@ -150,15 +148,15 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
                 {/* Desktop Dropdown */}
                 {item.dropdown && (
-                  <div className="absolute left-0 mt-0 w-56 bg-background/95 backdrop-blur-xl border border-border/40 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2">
+                  <div className="absolute left-0 mt-0 w-56 bg-white border-2 border-accent/20 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2">
                     {item.dropdown.map((subitem, subIdx) => (
                       <button
                         key={subIdx}
                         onClick={() => handleNavClick(subitem.action)}
-                        className={`w-full px-4 py-2.5 text-left text-sm transition-colors duration-200 flex items-center gap-2 ${
+                        className={`w-full px-4 py-2.5 text-left text-sm transition-colors duration-200 flex items-center gap-2 border-l-3 ${
                           isActive(subitem.action)
-                            ? 'bg-accent/20 text-accent font-semibold'
-                            : 'text-foreground hover:bg-accent/10'
+                            ? 'bg-accent/10 text-accent font-semibold border-accent'
+                            : 'text-foreground hover:bg-accent/5 border-transparent'
                         }`}
                       >
                         <div className="w-1.5 h-1.5 rounded-full bg-accent opacity-0 group-hover:opacity-100 transition-opacity" />

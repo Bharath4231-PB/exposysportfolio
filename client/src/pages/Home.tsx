@@ -37,7 +37,16 @@ export default function Home({ onNavigate }: HomeProps) {
   return (
     <div className="w-full overflow-hidden">
       {/* Hero Section with Glassmorphic Design */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-card to-background">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/hero-section-bg-d8vV76Yc9dXdssSp5tSMMt.webp"
+            alt="Hero Background"
+            className="w-full h-full object-cover opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-white via-transparent to-white" />
+        </div>
         {/* Animated Background Blobs */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div
@@ -73,7 +82,7 @@ export default function Home({ onNavigate }: HomeProps) {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-20 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
             <Button
               size="lg"
-              className="glass-lg hover:glass-glow text-lg px-8 py-6 group"
+              className="bg-accent hover:bg-accent/90 text-white text-lg px-8 py-6 group border-2 border-accent font-semibold"
               onClick={() => onNavigate('services')}
             >
               Explore Services
@@ -81,8 +90,7 @@ export default function Home({ onNavigate }: HomeProps) {
             </Button>
             <Button
               size="lg"
-              variant="outline"
-              className="glass-lg hover:glass text-lg px-8 py-6"
+              className="text-accent text-lg px-8 py-6 border-2 border-accent hover:bg-accent/5 font-semibold"
               onClick={() => onNavigate('contact')}
             >
               Get in Touch

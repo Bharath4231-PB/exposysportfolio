@@ -67,8 +67,16 @@ export default function Services({ onNavigate }: ServicesProps) {
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-b from-card to-background">
-        <div className="container">
+      <section className="py-20 bg-white relative overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/software-dev-showcase-5vaYSosyhB7Atymzef2XLf.webp"
+            alt="Services Background"
+            className="w-full h-full object-cover opacity-20"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-transparent to-white" />
+        </div>
+        <div className="container relative z-10">
           <div className="text-center mb-12">
             <h1 className="text-5xl md:text-6xl font-bold mb-6 animate-fade-in-up">Our Services</h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto animate-fade-in-up">
