@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Briefcase, MapPin, CheckCircle2, DollarSign, Heart, Clock, Laptop, Sparkles, Wrench, BookOpen, Folder, TrendingUp, Users } from 'lucide-react';
 import { useState } from 'react';
-import { trpc } from '@/lib/trpc';
+import { careerApi } from '@/services/api';
 import { toast } from 'sonner';
 
 interface CareersProps {
@@ -48,12 +48,27 @@ export default function Careers({ onNavigate }: CareersProps) {
     phone: '',
     position: 'Software Developer - Python, Django Full Stack',
     experience: '',
-    resume: '',
     coverLetter: '',
   });
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [isPending, setIsPending] = useState(false);
 
-  const submitApplication = trpc.career.submitApplication.useMutation({
-    onSuccess: () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!resumeFile) {
+      toast.error('Please upload your resume.');
+      return;
+    }
+
+    setIsPending(true);
+    try {
+      await careerApi.apply({
+        fullName: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        position: formData.position,
+        resume: resumeFile,
+      });
       toast.success('Application submitted successfully!');
       setFormData({
         fullName: '',
@@ -61,19 +76,22 @@ export default function Careers({ onNavigate }: CareersProps) {
         phone: '',
         position: 'Software Developer - Python, Django Full Stack',
         experience: '',
-        resume: '',
         coverLetter: '',
       });
+      setResumeFile(null);
+      // Clear file input
+      const fileInput = document.getElementById('resume-file-input') as HTMLInputElement;
+      if (fileInput) {
+        fileInput.value = '';
+      }
       setSelectedJob(null);
-    },
-    onError: () => {
-      toast.error('Failed to submit application. Please try again.');
-    },
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    submitApplication.mutate(formData);
+    } catch (error: any) {
+      console.error(error);
+      const errMsg = error.response?.data?.message || 'Failed to submit application. Please try again.';
+      toast.error(errMsg);
+    } finally {
+      setIsPending(false);
+    }
   };
 
   const jobs = [
@@ -308,13 +326,18 @@ export default function Careers({ onNavigate }: CareersProps) {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Resume / Portfolio Link</label>
+                <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Upload Resume (PDF, DOC, DOCX) *</label>
                 <Input
-                  type="url"
-                  placeholder="https://..."
-                  value={formData.resume}
-                  onChange={(e) => setFormData({ ...formData, resume: e.target.value })}
-                  className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40"
+                  id="resume-file-input"
+                  type="file"
+                  accept=".pdf,.doc,.docx"
+                  onChange={(e) => {
+                    if (e.target.files && e.target.files.length > 0) {
+                      setResumeFile(e.target.files[0]);
+                    }
+                  }}
+                  required
+                  className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40 cursor-pointer"
                 />
               </div>
 
@@ -333,9 +356,9 @@ export default function Careers({ onNavigate }: CareersProps) {
                 type="submit"
                 size="lg"
                 className="w-full btn-gradient text-white rounded-2xl font-semibold"
-                disabled={submitApplication.isPending}
+                disabled={isPending}
               >
-                {submitApplication.isPending ? 'Submitting...' : 'Submit Application'}
+                {isPending ? 'Submitting...' : 'Submit Application'}
               </Button>
             </form>
           </Card>

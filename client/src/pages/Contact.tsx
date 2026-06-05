@@ -4,15 +4,13 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Mail, Phone, MapPin, Send, Facebook, Youtube, Instagram, Linkedin } from 'lucide-react';
 import { useState } from 'react';
-import { trpc } from '@/lib/trpc';
+import { contactApi } from '@/services/api';
 import { toast } from 'sonner';
 import { MapView } from '@/components/Map';
 
 interface ContactProps {
   onNavigate: (section: string) => void;
 }
-
-
 
 export default function Contact({ onNavigate }: ContactProps) {
   const [formData, setFormData] = useState({
@@ -23,9 +21,19 @@ export default function Contact({ onNavigate }: ContactProps) {
     message: '',
     category: 'general',
   });
+  const [isPending, setIsPending] = useState(false);
 
-  const submitContact = trpc.contact.submit.useMutation({
-    onSuccess: () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsPending(true);
+    try {
+      await contactApi.submit({
+        name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        subject: formData.subject,
+        message: formData.message,
+      });
       toast.success('Message sent successfully! We will get back to you soon.');
       setFormData({
         fullName: '',
@@ -35,16 +43,15 @@ export default function Contact({ onNavigate }: ContactProps) {
         message: '',
         category: 'general',
       });
-    },
-    onError: () => {
-      toast.error('Failed to send message. Please try again.');
-    },
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    submitContact.mutate(formData);
+    } catch (error: any) {
+      console.error(error);
+      const errMsg = error.response?.data?.message || 'Failed to send message. Please try again.';
+      toast.error(errMsg);
+    } finally {
+      setIsPending(false);
+    }
   };
+
 
   const contactInfo = [
     {
@@ -291,10 +298,10 @@ export default function Contact({ onNavigate }: ContactProps) {
                 type="submit"
                 size="lg"
                 className="w-full bg-gradient-to-r from-[var(--gradient-violet)] to-[var(--gradient-cyan)] hover:opacity-95 text-white rounded-2xl font-bold shadow-lg transition-all duration-300 hover:shadow-[var(--gradient-violet)]/20"
-                disabled={submitContact.isPending}
+                disabled={isPending}
               >
                 <Send className="mr-2" size={20} />
-                {submitContact.isPending ? 'Sending...' : 'Send Message'}
+                {isPending ? 'Sending...' : 'Send Message'}
               </Button>
             </form>
           </Card>
