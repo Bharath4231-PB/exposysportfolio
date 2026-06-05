@@ -53,11 +53,16 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
   const [workshops, setWorkshops] = useState<any[]>([]);
 
   useEffect(() => {
-    // Check if token exists
-    if (authApi.isAuthenticated()) {
+    // Check if token exists and user is an admin
+    const currentUser = authApi.getCurrentUser();
+    if (authApi.isAuthenticated() && currentUser && currentUser.role === 'admin') {
       setIsAuthenticated(true);
       fetchDashboardData();
     } else {
+      // Clear token if user is logged in but not an admin
+      if (authApi.isAuthenticated()) {
+        authApi.logout();
+      }
       setLoading(false);
     }
   }, []);
@@ -82,7 +87,7 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
       console.error(error);
       toast.error('Failed to load dashboard data. Sessions may have expired.');
       // Handle logout if unauthorized
-      if (error.response?.status === 401) {
+      if (error.response?.status === 401 || error.response?.status === 403) {
         handleLogout();
       }
     } finally {
@@ -94,10 +99,15 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await authApi.login({ email, password });
-      setIsAuthenticated(true);
-      toast.success('Successfully logged in as Admin!');
-      fetchDashboardData();
+      const response = await authApi.login({ email, password });
+      if (response.user && response.user.role === 'admin') {
+        setIsAuthenticated(true);
+        toast.success('Successfully logged in as Admin!');
+        fetchDashboardData();
+      } else {
+        authApi.logout();
+        toast.error('Access Denied: Only administrators can access the admin portal.');
+      }
     } catch (error: any) {
       console.error(error);
       const errMsg = error.response?.data?.message || 'Invalid login credentials';

@@ -23,11 +23,13 @@ import ServiceAI from "@/pages/ServiceAI";
 import ServiceWeb from "@/pages/ServiceWeb";
 import ServiceSoftware from "@/pages/ServiceSoftware";
 import ServiceOutsource from "@/pages/ServiceOutsource";
+import { Route, Switch, useLocation } from 'wouter';
 import AdminDashboard from "@/pages/AdminDashboard";
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [isLoading, setIsLoading] = useState(true);
+  const [location, setLocation] = useLocation();
 
   useEffect(() => {
     // Lock scroll during loader
@@ -40,9 +42,16 @@ function App() {
   }, []);
 
   const handleNavigate = (section: string) => {
-    setActiveSection(section);
-    // Scroll to top instantly so page transition starts clean
-    window.scrollTo(0, 0);
+    if (section === 'admin') {
+      setLocation('/admin');
+    } else {
+      if (location !== '/') {
+        setLocation('/');
+      }
+      setActiveSection(section);
+      // Scroll to top instantly so page transition starts clean
+      window.scrollTo(0, 0);
+    }
   };
 
   const renderSection = () => {
@@ -76,8 +85,6 @@ function App() {
         return <AboutUs onNavigate={handleNavigate} />;
       case 'about-board':
         return <AboutUs onNavigate={handleNavigate} />;
-      case 'admin':
-        return <AdminDashboard onNavigate={handleNavigate} />;
       default:
         return <Home onNavigate={handleNavigate} />;
     }
@@ -90,25 +97,34 @@ function App() {
         {!isLoading && (
           <TooltipProvider>
             <Toaster />
-            <div className="flex flex-col min-h-screen">
-              <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
-              <main className="flex-1 overflow-hidden relative">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeSection}
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -15 }}
-                    transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
-                    className="w-full h-full"
-                  >
-                    {renderSection()}
-                  </motion.div>
-                </AnimatePresence>
-              </main>
-              <Footer onNavigate={handleNavigate} />
-              <FloatingChatbot />
-            </div>
+            <Switch>
+              <Route path="/admin">
+                <AdminDashboard onNavigate={handleNavigate} />
+              </Route>
+              <Route path="/:section?">
+                {() => (
+                  <div className="flex flex-col min-h-screen">
+                    <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+                    <main className="flex-1 overflow-hidden relative">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={activeSection}
+                          initial={{ opacity: 0, y: 15 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -15 }}
+                          transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
+                          className="w-full h-full"
+                        >
+                          {renderSection()}
+                        </motion.div>
+                      </AnimatePresence>
+                    </main>
+                    <Footer onNavigate={handleNavigate} />
+                    <FloatingChatbot />
+                  </div>
+                )}
+              </Route>
+            </Switch>
           </TooltipProvider>
         )}
       </ThemeProvider>
