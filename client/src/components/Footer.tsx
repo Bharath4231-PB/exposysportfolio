@@ -58,6 +58,14 @@ export default function Footer({ onNavigate }: FooterProps) {
                     Workshop
                   </button>
                 </li>
+                <li>
+                  <button
+                    onClick={() => onNavigate?.('admin')}
+                    className="text-white/50 hover:text-[var(--gradient-violet)] transition-colors duration-300 text-left cursor-pointer font-semibold"
+                  >
+                    Admin Portal
+                  </button>
+                </li>
               </ul>
             </div>
 

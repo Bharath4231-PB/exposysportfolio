@@ -66,11 +66,45 @@ CREATE TABLE IF NOT EXISTS testimonials (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- 7. Internship applications table
+CREATE TABLE IF NOT EXISTS internship_applications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    education VARCHAR(255) NOT NULL,
+    domain VARCHAR(100) NOT NULL,
+    duration VARCHAR(50) NOT NULL,
+    resume_url VARCHAR(500) NOT NULL,
+    status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending' NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 8. Workshop registrations table
+CREATE TABLE IF NOT EXISTS workshop_registrations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    education VARCHAR(255) NOT NULL,
+    workshop VARCHAR(255) NOT NULL,
+    status ENUM('registered', 'confirmed', 'attended', 'cancelled') DEFAULT 'registered' NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Insert Sample Data
 INSERT INTO users (full_name, email, phone, password_hash, role) VALUES
 ('Admin User', 'admin@exposys.com', '1234567890', '$2a$10$w09951z68WcZ9l406Mlhpe.sX1eXhMh1jYg.2r1lR3wXl/vj015X2', 'admin'),
 ('John Doe', 'john@example.com', '9876543210', '$2a$10$w09951z68WcZ9l406Mlhpe.sX1eXhMh1jYg.2r1lR3wXl/vj015X2', 'user');
 -- Note: Password for above users is 'password123' hashed with bcrypt.
+
+INSERT INTO internship_applications (full_name, email, phone, education, domain, duration, resume_url, status) VALUES
+('David Miller', 'david@example.com', '555-0101', 'Bachelor of Computer Science', 'Web Development', '3 Months', '/uploads/resumes/david_resume.pdf', 'pending'),
+('Emily Davis', 'emily@example.com', '555-0102', 'B.Tech Information Technology', 'Data Science', '6 Months', '/uploads/resumes/emily_resume.pdf', 'approved');
+
+INSERT INTO workshop_registrations (full_name, email, phone, education, workshop, status) VALUES
+('Frank Wilson', 'frank@example.com', '555-0103', 'B.E. ECE', 'Internet of Things (IoT)', 'registered'),
+('Grace Taylor', 'grace@example.com', '555-0104', 'M.Tech CSE', 'Machine Learning & AI', 'confirmed');
 
 INSERT INTO contact_messages (name, email, phone, subject, message) VALUES
 ('Jane Smith', 'jane@example.com', '555-0199', 'Inquiry about Web Development', 'Hello, I would like to get a quote for a website development project.'),

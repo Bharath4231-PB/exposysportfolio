@@ -3,7 +3,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { CheckCircle2, Clock, Users, Zap } from 'lucide-react';
 import { useState } from 'react';
-import { trpc } from '@/lib/trpc';
+import { workshopApi } from '@/services/api';
 import { toast } from 'sonner';
 
 interface WorkshopProps {
@@ -18,9 +18,19 @@ export default function Workshop({ onNavigate }: WorkshopProps) {
     education: '',
     workshop: 'Free One Day Workshop on Artificial Intelligence',
   });
+  const [isPending, setIsPending] = useState(false);
 
-  const registerWorkshop = trpc.workshop.register.useMutation({
-    onSuccess: () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsPending(true);
+    try {
+      await workshopApi.register({
+        fullName: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        education: formData.education,
+        workshop: formData.workshop,
+      });
       toast.success('Registration successful! See you at the workshop.');
       setFormData({
         fullName: '',
@@ -29,15 +39,13 @@ export default function Workshop({ onNavigate }: WorkshopProps) {
         education: '',
         workshop: 'Free One Day Workshop on Artificial Intelligence',
       });
-    },
-    onError: () => {
-      toast.error('Registration failed. Please try again.');
-    },
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    registerWorkshop.mutate(formData);
+    } catch (error: any) {
+      console.error(error);
+      const errMsg = error.response?.data?.message || 'Registration failed. Please try again.';
+      toast.error(errMsg);
+    } finally {
+      setIsPending(false);
+    }
   };
 
   const workshops = [
@@ -198,9 +206,9 @@ export default function Workshop({ onNavigate }: WorkshopProps) {
                 type="submit"
                 size="lg"
                 className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
-                disabled={registerWorkshop.isPending}
+                disabled={isPending}
               >
-                {registerWorkshop.isPending ? 'Registering...' : 'Register for Workshop'}
+                {isPending ? 'Registering...' : 'Register for Workshop'}
               </Button>
             </form>
           </Card>

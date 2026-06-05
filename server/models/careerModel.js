@@ -12,6 +12,19 @@ const CareerApplication = {
   findAll: async () => {
     const [rows] = await db.query('SELECT * FROM career_applications ORDER BY created_at DESC');
     return rows;
+  },
+
+  updateStatus: async (id, status) => {
+    const [result] = await db.query(
+      'UPDATE career_applications SET status = ? WHERE id = ?',
+      [status, id]
+    );
+    return result.affectedRows > 0;
+  },
+
+  delete: async (id) => {
+    const [result] = await db.query('DELETE FROM career_applications WHERE id = ?', [id]);
+    return result.affectedRows > 0;
   }
 };
 

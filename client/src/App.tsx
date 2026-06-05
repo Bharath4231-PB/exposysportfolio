@@ -23,6 +23,7 @@ import ServiceAI from "@/pages/ServiceAI";
 import ServiceWeb from "@/pages/ServiceWeb";
 import ServiceSoftware from "@/pages/ServiceSoftware";
 import ServiceOutsource from "@/pages/ServiceOutsource";
+import AdminDashboard from "@/pages/AdminDashboard";
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -75,6 +76,8 @@ function App() {
         return <AboutUs onNavigate={handleNavigate} />;
       case 'about-board':
         return <AboutUs onNavigate={handleNavigate} />;
+      case 'admin':
+        return <AdminDashboard onNavigate={handleNavigate} />;
       default:
         return <Home onNavigate={handleNavigate} />;
     }

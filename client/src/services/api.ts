@@ -53,6 +53,24 @@ export interface CareerData {
   resume: File;
 }
 
+export interface InternshipData {
+  fullName: string;
+  email: string;
+  phone: string;
+  education: string;
+  domain: string;
+  duration: string;
+  resume: File;
+}
+
+export interface WorkshopData {
+  fullName: string;
+  email: string;
+  phone: string;
+  education: string;
+  workshop: string;
+}
+
 export const authApi = {
   register: async (data: any) => {
     const response = await api.post('/auth/register', data);
@@ -108,17 +126,84 @@ export const careerApi = {
   },
 };
 
+export const internshipApi = {
+  apply: async (data: InternshipData) => {
+    const formData = new FormData();
+    formData.append('fullName', data.fullName);
+    formData.append('email', data.email);
+    formData.append('phone', data.phone);
+    formData.append('education', data.education);
+    formData.append('domain', data.domain);
+    formData.append('duration', data.duration);
+    formData.append('resume', data.resume);
+
+    const response = await api.post('/internships/apply', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return response.data;
+  },
+};
+
+export const workshopApi = {
+  register: async (data: WorkshopData) => {
+    const response = await api.post('/workshops/register', data);
+    return response.data;
+  },
+};
+
 export const adminApi = {
   getUsers: async () => {
     const response = await api.get('/admin/users');
     return response.data;
   },
+  // Contact Messages
   getMessages: async () => {
     const response = await api.get('/admin/messages');
     return response.data;
   },
+  deleteMessage: async (id: number) => {
+    const response = await api.delete(`/admin/messages/${id}`);
+    return response.data;
+  },
+  // Career Applications
   getApplications: async () => {
     const response = await api.get('/admin/applications');
+    return response.data;
+  },
+  updateCareerStatus: async (id: number, status: string) => {
+    const response = await api.patch(`/admin/applications/${id}/status`, { status });
+    return response.data;
+  },
+  deleteCareer: async (id: number) => {
+    const response = await api.delete(`/admin/applications/${id}`);
+    return response.data;
+  },
+  // Internship Applications
+  getInternships: async () => {
+    const response = await api.get('/admin/internships');
+    return response.data;
+  },
+  updateInternshipStatus: async (id: number, status: string) => {
+    const response = await api.patch(`/admin/internships/${id}/status`, { status });
+    return response.data;
+  },
+  deleteInternship: async (id: number) => {
+    const response = await api.delete(`/admin/internships/${id}`);
+    return response.data;
+  },
+  // Workshop Registrations
+  getWorkshops: async () => {
+    const response = await api.get('/admin/workshops');
+    return response.data;
+  },
+  updateWorkshopStatus: async (id: number, status: string) => {
+    const response = await api.patch(`/admin/workshops/${id}/status`, { status });
+    return response.data;
+  },
+  deleteWorkshop: async (id: number) => {
+    const response = await api.delete(`/admin/workshops/${id}`);
     return response.data;
   },
 };

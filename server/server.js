@@ -7,6 +7,8 @@ require('dotenv').config();
 const authRoutes = require('./routes/authRoutes');
 const contactRoutes = require('./routes/contactRoutes');
 const careersRoutes = require('./routes/careersRoutes');
+const internshipRoutes = require('./routes/internshipRoutes');
+const workshopRoutes = require('./routes/workshopRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
@@ -29,6 +31,8 @@ app.use('/uploads', express.static(uploadsPath));
 app.use('/api/auth', authRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/careers', careersRoutes);
+app.use('/api/internships', internshipRoutes);
+app.use('/api/workshops', workshopRoutes);
 app.use('/api/admin', adminRoutes);
 
 // Error handling middleware

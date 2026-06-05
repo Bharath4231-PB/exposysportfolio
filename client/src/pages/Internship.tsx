@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { CheckCircle2, Clock, Award, Briefcase } from 'lucide-react';
 import { useState } from 'react';
-import { trpc } from '@/lib/trpc';
+import { internshipApi } from '@/services/api';
 import { toast } from 'sonner';
 import InternshipTimeline from '@/components/InternshipTimeline';
 
@@ -20,11 +20,28 @@ export default function Internship({ onNavigate }: InternshipProps) {
     education: '',
     domain: 'AI',
     duration: '1-3 months',
-    resume: '',
   });
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [isPending, setIsPending] = useState(false);
 
-  const submitApplication = trpc.internship.submitApplication.useMutation({
-    onSuccess: () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!resumeFile) {
+      toast.error('Please upload your resume.');
+      return;
+    }
+
+    setIsPending(true);
+    try {
+      await internshipApi.apply({
+        fullName: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        education: formData.education,
+        domain: formData.domain,
+        duration: formData.duration,
+        resume: resumeFile,
+      });
       toast.success('Application submitted successfully!');
       setFormData({
         fullName: '',
@@ -33,17 +50,20 @@ export default function Internship({ onNavigate }: InternshipProps) {
         education: '',
         domain: 'AI',
         duration: '1-3 months',
-        resume: '',
       });
-    },
-    onError: () => {
-      toast.error('Failed to submit application. Please try again.');
-    },
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    submitApplication.mutate(formData);
+      setResumeFile(null);
+      // Clear file input
+      const fileInput = document.getElementById('internship-resume-input') as HTMLInputElement;
+      if (fileInput) {
+        fileInput.value = '';
+      }
+    } catch (error: any) {
+      console.error(error);
+      const errMsg = error.response?.data?.message || 'Failed to submit application. Please try again.';
+      toast.error(errMsg);
+    } finally {
+      setIsPending(false);
+    }
   };
 
   const domains = ['AI', 'Machine Learning', 'Data Science', 'Blockchain', 'IoT', 'NLP', 'Image Processing', 'Cloud Computing'];
@@ -234,12 +254,18 @@ export default function Internship({ onNavigate }: InternshipProps) {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold mb-2">Resume / Portfolio Link</label>
+                <label className="block text-sm font-semibold mb-2">Upload Resume (PDF, DOC, DOCX) *</label>
                 <Input
-                  type="url"
-                  placeholder="https://..."
-                  value={formData.resume}
-                  onChange={(e) => setFormData({ ...formData, resume: e.target.value })}
+                  id="internship-resume-input"
+                  type="file"
+                  accept=".pdf,.doc,.docx"
+                  onChange={(e) => {
+                    if (e.target.files && e.target.files.length > 0) {
+                      setResumeFile(e.target.files[0]);
+                    }
+                  }}
+                  required
+                  className="cursor-pointer"
                 />
               </div>
 
@@ -247,9 +273,9 @@ export default function Internship({ onNavigate }: InternshipProps) {
                 type="submit"
                 size="lg"
                 className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
-                disabled={submitApplication.isPending}
+                disabled={isPending}
               >
-                {submitApplication.isPending ? 'Submitting...' : 'Submit Application'}
+                {isPending ? 'Submitting...' : 'Submit Application'}
               </Button>
             </form>
           </Card>
