@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Facebook, Youtube, Instagram, Linkedin } from 'lucide-react';
 import { useState } from 'react';
 import { trpc } from '@/lib/trpc';
 import { toast } from 'sonner';
@@ -64,8 +64,8 @@ export default function Contact({ onNavigate }: ContactProps) {
     {
       icon: MapPin,
       title: 'Address',
-      value: 'Bengaluru, India',
-      link: '#',
+      value: '4th floor, YVR Cave, 56, Kakolu Rd, Yelahanka, Rajanukunte, Bengaluru, Karnataka 560064, India',
+      link: 'https://www.google.com/maps/search/?api=1&query=Exposys+Data+Labs,+4th+floor,+YVR+Cave,+56,+Kakolu+Rd,+Yelahanka,+Rajanukunte,+Bengaluru,+Karnataka+560064,+India',
       color: 'var(--gradient-rose)',
     },
   ];
@@ -91,19 +91,38 @@ export default function Contact({ onNavigate }: ContactProps) {
       {/* Contact Information */}
       <section className="py-20 neon-section-bg">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 stagger-children">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 stagger-children items-stretch">
             {contactInfo.map((info, index) => {
               const Icon = info.icon;
+              const neonDefs = [
+                { color: '#00FF9D', a08: 'rgba(0,255,157,0.08)', a12: 'rgba(0,255,157,0.12)', a15: 'rgba(0,255,157,0.15)', a25: 'rgba(0,255,157,0.25)', a35: 'rgba(0,255,157,0.35)', a50: 'rgba(0,255,157,0.50)', a60: 'rgba(0,255,157,0.60)', a80: 'rgba(0,255,157,0.80)' },
+                { color: '#00E5FF', a08: 'rgba(0,229,255,0.08)',  a12: 'rgba(0,229,255,0.12)',  a15: 'rgba(0,229,255,0.15)', a25: 'rgba(0,229,255,0.25)', a35: 'rgba(0,229,255,0.35)', a50: 'rgba(0,229,255,0.50)', a60: 'rgba(0,229,255,0.60)', a80: 'rgba(0,229,255,0.80)' },
+                { color: '#B026FF', a08: 'rgba(176,38,255,0.08)', a12: 'rgba(176,38,255,0.12)', a15: 'rgba(176,38,255,0.15)', a25: 'rgba(176,38,255,0.25)', a35: 'rgba(176,38,255,0.35)', a50: 'rgba(176,38,255,0.50)', a60: 'rgba(176,38,255,0.60)', a80: 'rgba(176,38,255,0.80)' },
+              ];
+              const neon = neonDefs[index];
               return (
                 <a
                   key={index}
                   href={info.link}
-                  className="block"
-                  style={{ animationDelay: `${index * 0.1}s` }}
+                  target={info.link.startsWith('http') ? '_blank' : undefined}
+                  rel={info.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className="block contact-neon-card-wrapper h-full"
+                  style={{
+                    animationDelay: `${index * 0.1}s`,
+                    ['--neon-color' as string]: neon.color,
+                    ['--neon-color-a08' as string]: neon.a08,
+                    ['--neon-color-a12' as string]: neon.a12,
+                    ['--neon-color-a15' as string]: neon.a15,
+                    ['--neon-color-a25' as string]: neon.a25,
+                    ['--neon-color-a35' as string]: neon.a35,
+                    ['--neon-color-a50' as string]: neon.a50,
+                    ['--neon-color-a60' as string]: neon.a60,
+                    ['--neon-color-a80' as string]: neon.a80,
+                  }}
                 >
-                  <Card className="p-8 hover:shadow-lg transition-all duration-300 hover:-translate-y-3 text-center cursor-pointer group rounded-3xl border border-border bg-white">
-                    <div className="mb-4 p-3 w-fit rounded-2xl mx-auto group-hover:scale-110 transition-transform bg-primary/10">
-                      <Icon className="group-hover:scale-110 transition-transform text-primary" size={32} />
+                  <Card className="contact-neon-card h-full p-8 text-center cursor-pointer rounded-[20px] border border-border bg-white flex flex-col items-center justify-center gap-2">
+                    <div className="mb-4 p-3 w-fit rounded-2xl mx-auto bg-primary/10 contact-neon-icon-wrap">
+                      <Icon className="text-primary contact-neon-icon" size={32} />
                     </div>
                     <h3 className="text-xl font-bold mb-2 text-foreground">{info.title}</h3>
                     <p className="text-muted-foreground">{info.value}</p>
@@ -111,6 +130,49 @@ export default function Contact({ onNavigate }: ContactProps) {
                 </a>
               );
             })}
+          </div>
+
+          {/* Social Connect Section */}
+          <div className="text-center mb-16 animate-fade-in-up">
+            <h3 className="text-2xl font-bold mb-6 text-foreground font-[Space_Grotesk]">Follow & Connect Us</h3>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a
+                href="https://www.facebook.com/Exposysdatalabs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#1877F2]/10 hover:bg-[#1877F2] text-[#1877F2] hover:text-white border border-[#1877F2]/20 font-semibold transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <Facebook size={20} />
+                <span>Facebook</span>
+              </a>
+              <a
+                href="https://www.instagram.com/exposysdatalabs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#E1306C]/10 hover:bg-[#E1306C] text-[#E1306C] hover:text-white border border-[#E1306C]/20 font-semibold transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <Instagram size={20} />
+                <span>Instagram</span>
+              </a>
+              <a
+                href="https://www.youtube.com/channel/UCCdSuhhzWqmj9h9uyEl-JSA"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#FF0000]/10 hover:bg-[#FF0000] text-[#FF0000] hover:text-white border border-[#FF0000]/20 font-semibold transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <Youtube size={20} />
+                <span>YouTube</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/company/exposys-data-labs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#0A66C2]/10 hover:bg-[#0A66C2] text-[#0A66C2] hover:text-white border border-[#0A66C2]/20 font-semibold transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <Linkedin size={20} />
+                <span>LinkedIn</span>
+              </a>
+            </div>
           </div>
 
           {/* Map Section */}
@@ -128,102 +190,107 @@ export default function Contact({ onNavigate }: ContactProps) {
           <p className="text-center text-muted-foreground mb-8 text-sm animate-fade-in-up">
             📍 YVR CAVE- Exposys Data Labs, Bengaluru
           </p>
-
-          {/* Office team image with frame */}
-          <div className="image-frame-animated img-shimmer-hover mt-8">
-            <div className="frame-inner">
-              <img src="/images/contact_office.png" alt="Our Office Team" className="w-full h-64 object-cover" />
-            </div>
-          </div>
         </div>
       </section>
 
       {/* Contact Form */}
-      <section className="py-20 bg-muted/30">
-        <div className="container max-w-2xl">
-          <h2 className="text-4xl font-bold mb-12 text-center text-foreground">Send us a <span className="text-primary">Message</span></h2>
-          <Card className="p-8 bg-white shadow-sm rounded-3xl border border-border">
+      <section className="py-24 relative overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/contact_office.png"
+            alt="Office Contact"
+            className="w-full h-full object-cover scale-105 opacity-15"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1033]/95 via-[#12082a]/97 to-[#0a0515]/98" />
+        </div>
+
+        <div className="container max-w-2xl relative z-10">
+          <h2 className="text-4xl font-bold mb-12 text-center text-white font-[Space_Grotesk]">
+            Send us a <span className="text-[var(--gradient-cyan)]">Message</span>
+          </h2>
+          <Card className="p-8 bg-white/10 backdrop-blur-xl border border-white/10 shadow-2xl rounded-3xl text-white">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Full Name *</label>
+                  <label className="block text-sm font-semibold mb-2 text-white/80">Full Name *</label>
                   <Input
                     type="text"
                     placeholder="Your name"
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     required
-                    className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40 focus:ring-[var(--gradient-violet)]/20"
+                    className="rounded-xl bg-white/5 border-white/10 text-white placeholder-white/30 focus:border-[var(--gradient-cyan)] focus:ring-[var(--gradient-cyan)]/20"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Email *</label>
+                  <label className="block text-sm font-semibold mb-2 text-white/80">Email *</label>
                   <Input
                     type="email"
                     placeholder="your@email.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
-                    className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40 focus:ring-[var(--gradient-violet)]/20"
+                    className="rounded-xl bg-white/5 border-white/10 text-white placeholder-white/30 focus:border-[var(--gradient-cyan)] focus:ring-[var(--gradient-cyan)]/20"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Phone</label>
+                  <label className="block text-sm font-semibold mb-2 text-white/80">Phone</label>
                   <Input
                     type="tel"
                     placeholder="+91 XXXXXXXXXX"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40 focus:ring-[var(--gradient-violet)]/20"
+                    className="rounded-xl bg-white/5 border-white/10 text-white placeholder-white/30 focus:border-[var(--gradient-cyan)] focus:ring-[var(--gradient-cyan)]/20"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Category</label>
+                  <label className="block text-sm font-semibold mb-2 text-white/80">Category</label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-3 py-2 border border-[var(--gradient-violet)]/15 rounded-xl bg-white/60 backdrop-blur-md focus:border-[var(--gradient-violet)]/40 focus:ring-[var(--gradient-violet)]/20 transition-colors"
+                    className="w-full px-3 py-2 border border-white/10 rounded-xl bg-white/5 text-white/90 focus:border-[var(--gradient-cyan)] focus:ring-[var(--gradient-cyan)]/20 transition-colors"
                   >
-                    <option value="general">General Inquiry</option>
-                    <option value="internship">Internship</option>
-                    <option value="services">Services</option>
-                    <option value="partnership">Partnership</option>
-                    <option value="other">Other</option>
+                    <option value="general" className="bg-[#12082a] text-white">General Inquiry</option>
+                    <option value="internship" className="bg-[#12082a] text-white">Internship</option>
+                    <option value="services" className="bg-[#12082a] text-white">Services</option>
+                    <option value="partnership" className="bg-[#12082a] text-white">Partnership</option>
+                    <option value="other" className="bg-[#12082a] text-white">Other</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Subject *</label>
+                <label className="block text-sm font-semibold mb-2 text-white/80">Subject *</label>
                 <Input
                   type="text"
                   placeholder="What is this about?"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   required
-                  className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40 focus:ring-[var(--gradient-violet)]/20"
+                  className="rounded-xl bg-white/5 border-white/10 text-white placeholder-white/30 focus:border-[var(--gradient-cyan)] focus:ring-[var(--gradient-cyan)]/20"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Message *</label>
+                <label className="block text-sm font-semibold mb-2 text-white/80">Message *</label>
                 <Textarea
                   placeholder="Tell us more about your inquiry..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   rows={6}
                   required
-                  className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40 focus:ring-[var(--gradient-violet)]/20"
+                  className="rounded-xl bg-white/5 border-white/10 text-white placeholder-white/30 focus:border-[var(--gradient-cyan)] focus:ring-[var(--gradient-cyan)]/20"
                 />
               </div>
 
               <Button
                 type="submit"
                 size="lg"
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-2xl font-semibold shadow-sm"
+                className="w-full bg-gradient-to-r from-[var(--gradient-violet)] to-[var(--gradient-cyan)] hover:opacity-95 text-white rounded-2xl font-bold shadow-lg transition-all duration-300 hover:shadow-[var(--gradient-violet)]/20"
                 disabled={submitContact.isPending}
               >
                 <Send className="mr-2" size={20} />

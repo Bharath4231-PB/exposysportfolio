@@ -101,12 +101,12 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
           {/* Logo */}
           <button
             onClick={() => handleNavClick('home')}
-            className="flex items-center group shrink-0"
+            className="flex items-center shrink-0"
           >
             <img
               src="https://ik.imagekit.io/njxa1mbn3/63e5f682-62b7-4f65-8735-96474f85d697.png?updatedAt=1779783157289"
               alt="Exposys Data Labs"
-              className="h-8 md:h-9 w-auto object-contain transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_rgba(124,58,237,0.45)]"
+              className="h-8 md:h-9 w-auto object-contain"
             />
           </button>
 

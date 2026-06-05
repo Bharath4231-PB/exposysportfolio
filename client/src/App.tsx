@@ -14,7 +14,8 @@ import Home from "@/pages/Home";
 import Services from "@/pages/Services";
 import About from "@/pages/About";
 import AboutUs from "@/pages/AboutUs";
-// Internship and Workshop removed
+import Internship from "@/pages/Internship";
+import Workshop from "@/pages/Workshop";
 import Careers from "@/pages/Careers";
 import Contact from "@/pages/Contact";
 import Promotions from "@/pages/Promotions";
@@ -54,6 +55,10 @@ function App() {
 
       case 'careers':
         return <Careers onNavigate={handleNavigate} />;
+      case 'internship':
+        return <Internship onNavigate={handleNavigate} />;
+      case 'workshop':
+        return <Workshop onNavigate={handleNavigate} />;
       case 'contact':
         return <Contact onNavigate={handleNavigate} />;
       case 'promotions':
@@ -98,7 +103,7 @@ function App() {
                   </motion.div>
                 </AnimatePresence>
               </main>
-              <Footer />
+              <Footer onNavigate={handleNavigate} />
               <FloatingChatbot />
             </div>
           </TooltipProvider>

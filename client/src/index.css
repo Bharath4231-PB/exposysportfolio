@@ -1360,12 +1360,12 @@
 }
 
 .capsule-cta-btn:hover {
-  background: linear-gradient(135deg, var(--gradient-violet), var(--gradient-cyan));
-  color: #fff;
-  border-color: transparent;
+  background: rgba(124,58,237,0.15);
+  color: var(--gradient-violet);
+  border-color: rgba(124,58,237,0.55);
   box-shadow:
-    0 4px 20px rgba(124,58,237,0.3),
-    0 0 30px rgba(124,58,237,0.08);
+    0 0 0 1px rgba(124,58,237,0.18),
+    0 4px 16px rgba(124,58,237,0.12);
   transform: translateY(-1px);
 }
 
@@ -1594,3 +1594,144 @@
   background: rgba(30, 20, 50, 0.85);
 }
 
+/* =============================================================================
+   CONTACT PAGE - NEON GLOW CARD HOVER EFFECTS
+   ============================================================================= */
+
+/* Animatable angle property for conic-gradient spin */
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@keyframes neon-border-spin {
+  to { --border-angle: 360deg; }
+}
+
+/* Subtle lift shadow pulse */
+@keyframes neon-card-pulse {
+  0%, 100% {
+    box-shadow:
+      0 4px 16px rgba(0,0,0,0.06),
+      0 0 10px var(--neon-color-a15),
+      0 0 22px var(--neon-color-a08);
+  }
+  50% {
+    box-shadow:
+      0 6px 22px rgba(0,0,0,0.08),
+      0 0 16px var(--neon-color-a25),
+      0 0 34px var(--neon-color-a12);
+  }
+}
+
+/* ── Wrapper: only holds CSS custom properties & height ─────────────────── */
+.contact-neon-card-wrapper {
+  --neon-color: #00FF9D;
+  --neon-color-a08: rgba(0,255,157,0.08);
+  --neon-color-a12: rgba(0,255,157,0.12);
+  --neon-color-a15: rgba(0,255,157,0.15);
+  --neon-color-a25: rgba(0,255,157,0.25);
+  --neon-color-a35: rgba(0,255,157,0.35);
+  --neon-color-a50: rgba(0,255,157,0.50);
+  --neon-color-a60: rgba(0,255,157,0.60);
+  --neon-color-a80: rgba(0,255,157,0.80);
+  --border-angle: 0deg;
+  display: block;
+  height: 100%;
+}
+
+/* ── Card: the spinning border ::before lives HERE, relative to the card ── */
+.contact-neon-card {
+  border: 2px solid rgba(0,0,0,0.08) !important;
+  border-radius: 20px !important;
+  background: #ffffff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;          /* anchor for ::before */
+  overflow: visible;           /* allow ::before to extend 2px outside */
+  z-index: 1;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+  will-change: transform, box-shadow;
+}
+
+/* Spinning conic border — directly on the card, always pixel-perfect */
+.contact-neon-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;                 /* 2px outside the card's own border */
+  border-radius: 22px;         /* card border-radius (20px) + 2px inset */
+  background: conic-gradient(
+    from var(--border-angle),
+    var(--neon-color) 0%,
+    transparent 20%,
+    var(--neon-color) 40%,
+    transparent 60%,
+    var(--neon-color) 80%,
+    transparent 100%
+  );
+  /* Mask: show ONLY the 2px border ring, hide the interior completely */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 2px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.35s ease;
+  animation: neon-border-spin 2.5s linear infinite;
+  animation-play-state: paused;
+}
+
+/* On hover: show spinning border + lift + neon border-color + shadow */
+.contact-neon-card-wrapper:hover .contact-neon-card {
+  transform: translateY(-8px);
+  border-color: var(--neon-color) !important;
+  animation: neon-card-pulse 1.8s ease-in-out infinite;
+}
+
+.contact-neon-card-wrapper:hover .contact-neon-card::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+/* ── Icon wrap ────────────────────────────────────────────────────────────── */
+.contact-neon-icon-wrap {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.contact-neon-card-wrapper:hover .contact-neon-icon-wrap {
+  transform: scale(1.12);
+  box-shadow: 0 0 10px var(--neon-color-a25);
+  border-radius: 16px;
+}
+
+/* ── Icon ─────────────────────────────────────────────────────────────────── */
+.contact-neon-icon {
+  transition: filter 0.35s ease, color 0.35s ease;
+}
+
+.contact-neon-card-wrapper:hover .contact-neon-icon {
+  color: var(--neon-color) !important;
+  filter: drop-shadow(0 0 8px var(--neon-color-a80));
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .contact-neon-card-wrapper:hover .contact-neon-card {
+    transform: translateY(-4px);
+  }
+}
