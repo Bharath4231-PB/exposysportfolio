@@ -191,7 +191,7 @@ export function AIChatBox({
     <div
       ref={containerRef}
       className={cn(
-        "flex flex-col bg-card text-card-foreground rounded-lg border shadow-sm",
+        "flex flex-col bg-white text-card-foreground h-full w-full",
         className
       )}
       style={{ height }}
@@ -247,17 +247,17 @@ export function AIChatBox({
                     }
                   >
                     {message.role === "assistant" && (
-                      <div className="size-8 shrink-0 mt-1 rounded-full bg-primary/10 flex items-center justify-center">
-                        <Sparkles className="size-4 text-primary" />
+                      <div className="size-8 shrink-0 mt-1 rounded-full border border-[var(--border)] bg-gradient-to-br from-[var(--workspace-blue-light)] to-[var(--workspace-purple-light)] flex items-center justify-center shadow-sm">
+                        <Sparkles className="size-4 text-[var(--workspace-blue)]" />
                       </div>
                     )}
 
                     <div
                       className={cn(
-                        "max-w-[80%] rounded-lg px-4 py-2.5",
+                        "max-w-[80%] rounded-xl px-4 py-2.5 border border-[var(--border)] shadow-sm",
                         message.role === "user"
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-muted text-foreground"
+                          ? "bg-gradient-to-r from-[var(--workspace-blue)] to-[var(--workspace-purple)] text-white border-transparent"
+                          : "bg-white text-foreground"
                       )}
                     >
                       {message.role === "assistant" ? (
@@ -272,8 +272,8 @@ export function AIChatBox({
                     </div>
 
                     {message.role === "user" && (
-                      <div className="size-8 shrink-0 mt-1 rounded-full bg-secondary flex items-center justify-center">
-                        <User className="size-4 text-secondary-foreground" />
+                      <div className="size-8 shrink-0 mt-1 rounded-full border border-[var(--border)] bg-gradient-to-br from-[var(--workspace-blue)] to-[var(--workspace-purple)] flex items-center justify-center shadow-sm">
+                        <User className="size-4 text-white" />
                       </div>
                     )}
                   </div>
@@ -306,7 +306,7 @@ export function AIChatBox({
       <form
         ref={inputAreaRef}
         onSubmit={handleSubmit}
-        className="flex gap-2 p-4 border-t bg-background/50 items-end"
+        className="flex gap-2 p-4 border-t border-[var(--border)] bg-[var(--workspace-blue-light)] items-end"
       >
         <Textarea
           ref={textareaRef}
@@ -314,14 +314,14 @@ export function AIChatBox({
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="flex-1 max-h-32 resize-none min-h-9"
+          className="flex-1 max-h-32 resize-none min-h-9 border border-[var(--border)] focus-visible:ring-1 focus-visible:ring-[var(--workspace-blue)]/30 focus-visible:outline-none rounded-xl bg-white p-3 transition-all duration-200"
           rows={1}
         />
         <Button
           type="submit"
           size="icon"
           disabled={!input.trim() || isLoading}
-          className="shrink-0 h-[38px] w-[38px]"
+          className="shrink-0 h-[48px] w-[48px] rounded-xl bg-gradient-to-r from-[var(--workspace-blue)] to-[var(--workspace-purple)] hover:shadow-[0_4px_15px_rgba(74,144,217,0.3)] text-white border-0 transition-all duration-300"
         >
           {isLoading ? (
             <Loader2 className="size-4 animate-spin" />

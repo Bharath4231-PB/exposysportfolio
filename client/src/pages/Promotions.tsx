@@ -1,10 +1,24 @@
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { CheckCircle2, Zap, Globe, Smartphone } from 'lucide-react';
+import { CheckCircle2, Zap, Globe, Smartphone, Brain, Cpu, Network, LineChart, Database, Shield, Wifi, MessageSquare, ShieldAlert, GraduationCap } from 'lucide-react';
 
 interface PromotionsProps {
   onNavigate: (section: string) => void;
 }
+
+const getDomainIcon = (domain: string) => {
+  switch (domain.toLowerCase()) {
+    case 'iot': return <Wifi className="text-accent" size={16} />;
+    case 'data science': return <LineChart className="text-accent" size={16} />;
+    case 'blockchain': return <Shield className="text-accent" size={16} />;
+    case 'ai': return <Brain className="text-accent" size={16} />;
+    case 'nlp': return <MessageSquare className="text-accent" size={16} />;
+    case 'robotics': return <Cpu className="text-accent" size={16} />;
+    case 'energy': return <Zap className="text-accent" size={16} />;
+    case 'defence': return <ShieldAlert className="text-accent" size={16} />;
+    default: return <Zap className="text-accent" size={16} />;
+  }
+};
 
 export default function Promotions({ onNavigate }: PromotionsProps) {
   const innovations = [
@@ -40,8 +54,17 @@ export default function Promotions({ onNavigate }: PromotionsProps) {
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-b from-card to-background">
-        <div className="container">
+      <section className="relative py-20 bg-gradient-to-b from-card to-background overflow-hidden">
+        {/* Background Graphic Overlay */}
+        <div className="absolute inset-0 z-0 opacity-15 pointer-events-none mix-blend-overlay">
+          <img src="/images/world_map.png" alt="World Map Pattern" className="w-full h-full object-cover" />
+        </div>
+        {/* Background Blobs */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute w-96 h-96 bg-accent/20 rounded-full blur-3xl" style={{ top: '10%', left: '10%' }} />
+          <div className="absolute w-96 h-96 bg-accent/10 rounded-full blur-3xl" style={{ bottom: '10%', right: '10%' }} />
+        </div>
+        <div className="container relative z-10">
           <div className="text-center mb-12">
             <h1 className="text-5xl md:text-6xl font-bold mb-6 animate-fade-in-up">Promotions & Funding</h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto animate-fade-in-up">
@@ -52,7 +75,7 @@ export default function Promotions({ onNavigate }: PromotionsProps) {
       </section>
 
       {/* Innovations Section */}
-      <section className="py-20 bg-background">
+      <section className="py-20 neon-section-bg">
         <div className="container">
           <h2 className="text-4xl font-bold mb-12 text-center">Our Innovations</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
@@ -90,16 +113,18 @@ export default function Promotions({ onNavigate }: PromotionsProps) {
       </section>
 
       {/* Partner Logos */}
-      <section className="py-20 bg-background">
+      <section className="py-20 neon-section-bg-alt overflow-hidden">
         <div className="container">
-          <h2 className="text-4xl font-bold mb-12 text-center">Our Partners</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center">
-            {['Tech Partner 1', 'Tech Partner 2', 'Tech Partner 3', 'Tech Partner 4', 'Tech Partner 5', 'Tech Partner 6', 'Tech Partner 7', 'Tech Partner 8'].map((partner, idx) => (
+          <h2 className="text-4xl font-bold mb-12 text-center font-classic">Our Trusted Partners</h2>
+        </div>
+        <div className="flex w-full overflow-hidden relative">
+          <div className="flex w-max animate-marquee space-x-8 px-4">
+            {['Rubrix', 'Infomatic', 'Techflow', 'Datacore', 'NextGen AI', 'Quantum Systems', 'CloudScale', 'InnovateX', 'Rubrix', 'Infomatic', 'Techflow', 'Datacore'].map((partner, idx) => (
               <div
                 key={idx}
-                className="w-32 h-24 bg-card border border-border rounded-lg flex items-center justify-center hover:border-accent transition-colors"
+                className="w-48 h-24 bg-card border-2 border-accent/20 rounded-xl flex items-center justify-center hover:border-accent hover:bg-accent/5 transition-colors shadow-sm shrink-0"
               >
-                <p className="text-sm font-semibold text-center text-muted-foreground">{partner}</p>
+                <p className="text-lg font-bold text-center text-foreground font-classic tracking-wide">{partner}</p>
               </div>
             ))}
           </div>
@@ -107,7 +132,7 @@ export default function Promotions({ onNavigate }: PromotionsProps) {
       </section>
 
       {/* Funding Programs */}
-      <section className="py-20 bg-card">
+      <section className="py-20 neon-section-bg">
         <div className="container">
           <h2 className="text-4xl font-bold mb-12 text-center">Funding Programs</h2>
           {fundingPrograms.map((program, index) => (
@@ -118,15 +143,20 @@ export default function Promotions({ onNavigate }: PromotionsProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
                   <h4 className="text-xl font-bold mb-4">Focus Domains</h4>
-                  <div className="grid grid-cols-2 gap-3">
-                    {program.domains.map((domain, idx) => (
-                      <div
-                        key={idx}
-                        className="p-3 bg-background border border-border rounded-lg text-center hover:border-accent transition-colors"
-                      >
-                        <p className="font-semibold text-sm">{domain}</p>
-                      </div>
-                    ))}
+                  <div className="train-track" style={{ maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)' }}>
+                    <div className="train-belt train-belt--fast">
+                      {[...program.domains, ...program.domains, ...program.domains].map((domain, idx) => (
+                        <div
+                          key={idx}
+                          className="train-card"
+                        >
+                          <div className="train-card-icon">
+                            {getDomainIcon(domain)}
+                          </div>
+                          <span className="font-semibold text-sm">{domain}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -136,8 +166,9 @@ export default function Promotions({ onNavigate }: PromotionsProps) {
                     {program.eligibility.map((qual, idx) => (
                       <div
                         key={idx}
-                        className="p-3 bg-background border border-border rounded-lg text-center hover:border-accent transition-colors"
+                        className="p-3 bg-background border border-border rounded-lg text-center hover:border-accent transition-colors flex items-center justify-center gap-2"
                       >
+                        <GraduationCap className="text-accent" size={16} />
                         <p className="font-semibold text-sm">{qual}</p>
                       </div>
                     ))}

@@ -58,11 +58,20 @@ export default function Internship({ onNavigate }: InternshipProps) {
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-b from-card to-background">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 animate-fade-in-up">Internship Program</h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto animate-fade-in-up">
+      <section className="relative py-16 overflow-hidden">
+        {/* Background image */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/careers_hero.png"
+            alt="Internship Hero"
+            className="w-full h-full object-cover opacity-20"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[var(--gradient-violet)]/80 via-[var(--gradient-indigo)]/60 to-[var(--gradient-cyan)]/80" />
+        </div>
+        <div className="container relative z-10">
+          <div className="text-center mb-8">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 animate-fade-in-up text-white">Internship <span className="text-[var(--gradient-cyan)]">Program</span></h1>
+            <p className="text-base text-white/80 max-w-2xl mx-auto animate-fade-in-up">
               Launch your career with real-world projects and expert mentorship
             </p>
           </div>
@@ -70,7 +79,7 @@ export default function Internship({ onNavigate }: InternshipProps) {
       </section>
 
       {/* Program Overview */}
-      <section className="py-20 bg-background">
+      <section className="py-16 bg-gradient-to-br from-[rgba(124,58,237,0.04)] via-white to-[rgba(6,182,212,0.04)]">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="animate-fade-in-left">

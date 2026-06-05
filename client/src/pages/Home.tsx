@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { ArrowRight, Zap, Brain, Lock, Cpu, Lightbulb, Rocket } from 'lucide-react';
+import TiltCard from '@/components/ui/TiltCard';
+import { ArrowRight, Zap, Brain, Lock, Cpu, Lightbulb, Rocket, CheckCircle2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 interface HomeProps {
   onNavigate: (section: string) => void;
@@ -9,178 +10,307 @@ interface HomeProps {
 
 export default function Home({ onNavigate }: HomeProps) {
   const [scrollY, setScrollY] = useState(0);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-
     window.addEventListener('scroll', handleScroll);
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const solutions = [
-    { icon: Brain, title: 'AI & ML', description: 'Intelligent automation and insights' },
-    { icon: Lock, title: 'Blockchain', description: 'Secure and transparent systems' },
-    { icon: Cpu, title: 'IoT', description: 'Connected device ecosystems' },
-    { icon: Lightbulb, title: 'Energy', description: 'Sustainable solutions' },
-    { icon: Zap, title: 'Robotics', description: 'Advanced automation' },
-    { icon: Rocket, title: 'Defense', description: 'Cutting-edge technology' },
+  const showcases = [
+    {
+      title: "AI & Machine Learning",
+      image: "/images/ai_showcase.png",
+      iconBg: "bg-primary/10",
+      iconColor: "text-primary",
+      description: "Intelligent automation and predictive systems powered by neural networks.",
+      frameClass: "image-frame-animated"
+    },
+    {
+      title: "Data Science & Analytics",
+      image: "/images/data_showcase.png",
+      iconBg: "bg-primary/10",
+      iconColor: "text-primary",
+      description: "Extracting actionable insights from complex real-world data streams.",
+      frameClass: "image-frame"
+    },
+    {
+      title: "Web Development",
+      image: "/images/web_showcase.png",
+      iconBg: "bg-primary/10",
+      iconColor: "text-primary",
+      description: "Scalable, lightning-fast enterprise web applications and SaaS platforms.",
+      frameClass: "image-frame-corners"
+    }
   ];
 
   return (
-    <div className="w-full overflow-hidden">
-      {/* Hero Section with Glassmorphic Design */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/hero-section-bg-d8vV76Yc9dXdssSp5tSMMt.webp"
-            alt="Hero Background"
-            className="w-full h-full object-cover opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-white via-transparent to-white" />
-        </div>
-        {/* Animated Background Blobs */}
+    <div className="w-full overflow-hidden relative min-h-screen">
+      
+      {/* Premium Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-24 px-4 bg-gradient-to-b from-[rgba(124,58,237,0.08)] via-[rgba(6,182,212,0.03)] to-transparent">
+        {/* Floating color blobs */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div
-            className="absolute w-96 h-96 bg-accent/20 rounded-full blur-3xl blob-rotate"
-            style={{ top: '10%', left: '10%', animation: 'blob-rotate 25s linear infinite' }}
-          />
-          <div
-            className="absolute w-96 h-96 bg-accent/10 rounded-full blur-3xl blob-rotate"
-            style={{ bottom: '10%', right: '10%', animation: 'blob-rotate 30s linear infinite reverse' }}
-          />
+          <div className="absolute w-[600px] h-[600px] bg-[var(--gradient-violet)]/20 rounded-full blur-[120px] animate-float" style={{ top: '-15%', left: '-10%' }} />
+          <div className="absolute w-[500px] h-[500px] bg-[var(--gradient-cyan)]/15 rounded-full blur-[100px] animate-float" style={{ bottom: '10%', right: '-10%', animationDelay: '2s' }} />
+          <div className="absolute w-[400px] h-[400px] bg-[var(--gradient-rose)]/10 rounded-full blur-[90px] animate-float" style={{ top: '30%', left: '50%', animationDelay: '4s' }} />
+          <div className="absolute w-[300px] h-[300px] bg-[var(--gradient-amber)]/8 rounded-full blur-[80px]" style={{ bottom: '15%', left: '15%' }} />
         </div>
-
-        {/* Content */}
-        <div className="container relative z-10 text-center">
-          <div className="mb-8 inline-block glass-lg px-6 py-3 rounded-full animate-fade-in-down">
-            <span className="text-sm font-semibold text-accent flex items-center gap-2">
-              <Zap size={16} />
-              Welcome to the Future
-            </span>
-          </div>
-
-          <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight animate-fade-in-up">
-            <span className="block">Imagination</span>
-            <span className="block bg-gradient-to-r from-accent via-accent to-foreground bg-clip-text text-transparent gradient-shift">
-              Behind Technology™
-            </span>
-          </h1>
-
-          <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            Building the Future with AI, Robotics, Blockchain, Energy Solutions, and Advanced Research Technologies.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-20 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-            <Button
-              size="lg"
-              className="bg-accent hover:bg-accent/90 text-white text-lg px-8 py-6 group border-2 border-accent font-semibold"
-              onClick={() => onNavigate('services')}
+        <div className="container relative z-10 mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          <div className="flex flex-col items-start text-left">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="mb-8 inline-flex items-center gap-2 px-6 py-2 rounded-full border border-border bg-white shadow-sm font-medium text-sm tracking-wide"
             >
-              Explore Services
-              <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button
-              size="lg"
-              className="text-accent text-lg px-8 py-6 border-2 border-accent hover:bg-accent/5 font-semibold"
-              onClick={() => onNavigate('contact')}
-            >
-              Get in Touch
-            </Button>
-          </div>
+              <span className="flex h-2.5 w-2.5 rounded-full bg-primary animate-pulse" />
+              <span className="text-primary font-semibold">Empowering the Future of Technology</span>
+            </motion.div>
 
-          {/* Floating Stats */}
-          <div className="grid grid-cols-3 gap-4 md:gap-8 max-w-2xl mx-auto">
-            {[
-              { number: '500+', label: 'Projects Delivered' },
-              { number: '100+', label: 'Team Members' },
-              { number: '50+', label: 'Enterprise Clients' },
-            ].map((stat, idx) => (
-              <div
-                key={idx}
-                className="glass-lg p-6 rounded-lg animate-fade-in-up"
-                style={{ animationDelay: `${0.6 + idx * 0.1}s` }}
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 text-foreground tracking-tight leading-[1.1]"
+            >
+              Create, collaborate, and innovate with <span className="text-primary">Exposys AI</span>
+            </motion.h1>
+
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-base text-muted-foreground mb-8 max-w-lg leading-relaxed"
+            >
+              Deliver state-of-the-art technological systems, consulting, and custom software designed to elevate modern businesses globally.
+            </motion.p>
+
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-col sm:flex-row gap-4"
+            >
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-[var(--gradient-violet)] to-[var(--gradient-cyan)] text-white text-base px-8 py-5 rounded-full font-semibold border-0 shadow-md hover:opacity-90 hover:-translate-y-0.5 transition-all"
+                onClick={() => onNavigate('services')}
               >
-                <div className="text-2xl md:text-3xl font-bold text-accent">{stat.number}</div>
-                <div className="text-xs md:text-sm text-muted-foreground">{stat.label}</div>
+                Get started
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="bg-white text-foreground text-base px-8 py-5 rounded-full font-semibold border border-border hover:bg-muted transition-all duration-300 shadow-sm"
+                onClick={() => onNavigate('contact')}
+              >
+                Contact sales
+              </Button>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, delay: 0.3 }}
+            className="w-full h-full flex justify-center lg:justify-end"
+          >
+            <div className="relative w-full max-w-lg">
+              {/* Floating badge */}
+              <div className="absolute -top-4 -right-4 z-10 badge-float">
+                <div className="bg-primary text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg ring-pulse">
+                  🚀 Exposys AI
+                </div>
               </div>
+              {/* Stats badge */}
+              <div className="absolute -bottom-4 -left-4 z-10 badge-float" style={{ animationDelay: '1.5s' }}>
+                <div className="bg-white border border-border shadow-xl rounded-2xl px-4 py-3">
+                  <div className="text-xl font-bold text-primary">150+</div>
+                  <div className="text-xs text-muted-foreground">Projects Done</div>
+                </div>
+              </div>
+              {/* Animated gradient frame */}
+              <div className="image-frame-animated">
+                <div className="frame-inner">
+                  <img 
+                    src="/images/exposys_hero_building.png" 
+                    alt="Modern Office Building" 
+                    className="w-full h-auto object-cover aspect-[4/5] sm:aspect-square"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+        </div>
+      </section>
+
+      {/* Brand Train (Infinite Marquee) */}
+      <section className="py-12 neon-section-bg-alt backdrop-blur-md overflow-hidden relative z-10">
+        <div className="container mb-6">
+          <p className="text-center text-sm font-semibold text-[var(--muted-foreground)] uppercase tracking-widest">
+            Trusted by top enterprises worldwide
+          </p>
+        </div>
+        <div className="relative w-full flex items-center overflow-hidden py-4">
+          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#f2f8ff] to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#f2f8ff] to-transparent z-10 pointer-events-none" />
+          
+          <div className="animate-scroll-train flex gap-20 items-center whitespace-nowrap">
+            {[
+              'Google Cloud', 'Microsoft', 'AWS', 'Cisco', 'Intel', 'Dell', 'HP', 'IBM', 'Infosys', 'Wipro',
+              'Google Cloud', 'Microsoft', 'AWS', 'Cisco', 'Intel', 'Dell', 'HP', 'IBM', 'Infosys', 'Wipro',
+              'Google Cloud', 'Microsoft', 'AWS', 'Cisco', 'Intel', 'Dell', 'HP', 'IBM', 'Infosys', 'Wipro'
+            ].map((brand, idx) => (
+              <span key={idx} className="text-2xl font-bold text-[#c4c9d4] hover:text-gradient transition-all duration-300 cursor-default select-none">
+                {brand}
+              </span>
             ))}
           </div>
         </div>
-
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-float">
-          <div className="w-6 h-10 border-2 border-accent rounded-full flex items-start justify-center p-2">
-            <div className="w-1 h-2 bg-accent rounded-full animate-pulse" />
-          </div>
-        </div>
       </section>
 
-      {/* Solutions Grid */}
-      <section className="py-24 bg-background">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 animate-fade-in-up">Our Solutions</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-              Cutting-edge technologies across multiple domains
+      {/* Innovative Showcases */}
+      <section className="py-16 relative neon-section-bg">
+        <div className="container max-w-7xl">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Innovative <span className="text-primary">Showcases</span></h2>
+            <p className="text-base text-muted-foreground max-w-2xl mx-auto">
+              Real-world applications built with precision and modern design aesthetics.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
-            {solutions.map((solution, idx) => {
-              const Icon = solution.icon;
-              return (
-                <Card
-                  key={idx}
-                  className="glass-lg p-8 hover-glass cursor-pointer group animate-fade-in-up"
-                  style={{ animationDelay: `${idx * 0.08}s` }}
-                  onClick={() => onNavigate('services')}
-                >
-                  <div className="mb-4 p-4 bg-accent/10 w-fit rounded-lg group-hover:bg-accent/20 transition-colors">
-                    <Icon className="text-accent group-hover:scale-110 transition-transform" size={32} />
+          <div className="flex flex-col gap-24">
+            {showcases.map((item, idx) => (
+              <motion.div 
+                key={idx}
+                initial={{ opacity: 0, y: 60 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.8, delay: idx * 0.1 }}
+                className={`flex flex-col ${idx % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-14`}
+              >
+                <div className="w-full lg:w-1/2">
+                  <div className={`${item.frameClass} img-shimmer-hover`}>
+                    {item.frameClass === 'image-frame-animated' ? (
+                      <div className="frame-inner">
+                        <img 
+                          src={item.image} 
+                          alt={item.title} 
+                          className="w-full h-auto object-cover aspect-[4/3]"
+                        />
+                      </div>
+                    ) : (
+                      <img 
+                        src={item.image} 
+                          alt={item.title} 
+                          className="w-full h-auto object-cover aspect-[4/3]"
+                      />
+                    )}
                   </div>
-                  <h3 className="text-xl font-bold mb-2">{solution.title}</h3>
-                  <p className="text-muted-foreground group-hover:text-foreground transition-colors">
-                    {solution.description}
+                </div>
+                <div className="w-full lg:w-1/2 text-left px-4">
+                  <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6 shadow-md ${item.iconBg}`}>
+                    <Rocket size={32} className={item.iconColor} />
+                  </div>
+                  <h3 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">{item.title}</h3>
+                  <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
+                    {item.description} Explore how we implement cutting-edge frameworks to bring these concepts to life.
                   </p>
-                </Card>
-              );
-            })}
+                  <Button 
+                    className="rounded-2xl px-8 py-6 text-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1"
+                    onClick={() => onNavigate('services')}
+                  >
+                    View details
+                  </Button>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-r from-accent via-accent/80 to-accent text-accent-foreground">
-        <div className="container text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 animate-fade-in-up">Ready to Transform?</h2>
-          <p className="text-lg mb-12 max-w-2xl mx-auto opacity-90 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-            Join hundreds of companies leveraging our innovative solutions to drive growth and innovation.
+      {/* Freelancing & Consultancy Projects */}
+      <section className="py-24 relative overflow-hidden neon-section-bg-alt">
+        
+        <div className="container relative z-10">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">Freelancing & <span className="text-primary">Consultancy</span></h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Delivering customized, high-quality projects and expert consultancy for businesses worldwide.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* Freelancing Card */}
+            <TiltCard className="toon-card p-10 flex flex-col h-full hover:-translate-y-3 transition-all duration-400 relative overflow-hidden group hover:shadow-lg">
+              <div className="mb-8 p-5 bg-primary/10 w-fit rounded-2xl group-hover:scale-110 transition-transform">
+                <Rocket className="text-primary" size={40} />
+              </div>
+              <h3 className="text-3xl font-bold mb-4 text-foreground">Freelance Projects</h3>
+              <p className="text-muted-foreground mb-8 text-lg leading-relaxed">
+                From full-stack web applications to AI-driven tools, we build bespoke solutions tailored perfectly to your specific requirements.
+              </p>
+              <ul className="space-y-4 mb-10 mt-auto">
+                {['Custom Web & Mobile Apps', 'AI & Machine Learning Models', 'Data Analytics Dashboards', 'E-commerce Platforms'].map((item, idx) => (
+                  <li key={idx} className="flex items-center gap-4">
+                    <CheckCircle2 size={24} className="text-primary flex-shrink-0" />
+                    <span className="text-lg font-medium text-foreground">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button 
+                onClick={() => onNavigate('contact')} 
+                className="w-full bg-primary text-primary-foreground py-6 text-xl mt-4 rounded-2xl font-semibold border-0 hover:bg-primary/90"
+              >
+                Hire Us for Project
+              </Button>
+            </TiltCard>
+            
+            {/* Consultancy Card */}
+            <TiltCard className="toon-card p-10 flex flex-col h-full hover:-translate-y-3 transition-all duration-400 relative overflow-hidden group hover:shadow-lg">
+              <div className="mb-8 p-5 bg-primary/10 w-fit rounded-2xl group-hover:scale-110 transition-transform">
+                <Lightbulb className="text-primary" size={40} />
+              </div>
+              <h3 className="text-3xl font-bold mb-4 text-[#1a1033]">IT Consultancy</h3>
+              <p className="text-[var(--muted-foreground)] mb-8 text-lg leading-relaxed">
+                Navigate the complex technology landscape with our expert guidance. We help you make strategic decisions on architecture and tech stacks.
+              </p>
+              <ul className="space-y-4 mb-10 mt-auto">
+                {['Digital Transformation Strategy', 'Cloud Migration Consulting', 'Architecture Audits', 'Tech Stack Selection'].map((item, idx) => (
+                  <li key={idx} className="flex items-center gap-4">
+                    <CheckCircle2 size={24} className="text-primary flex-shrink-0" />
+                    <span className="text-lg font-medium text-foreground">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button 
+                onClick={() => onNavigate('contact')} 
+                className="w-full bg-primary text-primary-foreground py-6 text-xl mt-4 rounded-2xl font-semibold border-0 hover:bg-primary/90"
+              >
+                Schedule Consultation
+              </Button>
+            </TiltCard>
+          </div>
+        </div>
+      </section>
+
+      {/* Clean CTA */}
+      <section className="py-24 relative overflow-hidden bg-primary">
+        
+        <div className="container text-center relative z-10 max-w-4xl mx-auto">
+          <h2 className="text-4xl md:text-6xl font-bold mb-8 text-white">Ready to Digitalize?</h2>
+          <p className="text-xl mb-12 mx-auto text-white/80 leading-relaxed">
+            Collaborate with Exposys Data Labs to construct scalable systems, launch software products, and run intelligent analytics. Join us in shaping the future.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Button
               size="lg"
-              className="bg-accent-foreground text-accent hover:bg-accent-foreground/90 px-8 py-6 text-lg"
+              className="bg-white text-primary text-2xl px-14 py-10 rounded-2xl font-bold hover:bg-white/90 shadow-lg transition-all duration-300 border-0"
               onClick={() => onNavigate('contact')}
             >
               Start Your Journey
-              <ArrowRight className="ml-2" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-accent-foreground text-accent-foreground hover:bg-accent-foreground/10 px-8 py-6 text-lg"
-              onClick={() => onNavigate('internship')}
-            >
-              Explore Internships
             </Button>
           </div>
         </div>

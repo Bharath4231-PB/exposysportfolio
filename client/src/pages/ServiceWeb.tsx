@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { ArrowLeft, ArrowRight, Globe, Zap, TrendingUp, Shield } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Globe, Zap, TrendingUp, Shield, Layers, Layout, LayoutTemplate, Hexagon, Code2, Server, Database, Cloud, Box, Network } from 'lucide-react';
 
 interface ServiceWebProps {
   onNavigate: (section: string) => void;
@@ -31,8 +31,18 @@ export default function ServiceWeb({ onNavigate }: ServiceWebProps) {
   ];
 
   const technologies = [
-    'React', 'Next.js', 'Vue.js', 'Angular', 'TypeScript', 'Node.js',
-    'Express', 'MongoDB', 'PostgreSQL', 'AWS', 'Docker', 'Kubernetes'
+    { name: 'React', icon: Layers },
+    { name: 'Next.js', icon: Layout },
+    { name: 'Vue.js', icon: LayoutTemplate },
+    { name: 'Angular', icon: Hexagon },
+    { name: 'TypeScript', icon: Code2 },
+    { name: 'Node.js', icon: Server },
+    { name: 'Express', icon: Zap },
+    { name: 'MongoDB', icon: Database },
+    { name: 'PostgreSQL', icon: Database },
+    { name: 'AWS', icon: Cloud },
+    { name: 'Docker', icon: Box },
+    { name: 'Kubernetes', icon: Network }
   ];
 
   const useCases = [
@@ -88,7 +98,7 @@ export default function ServiceWeb({ onNavigate }: ServiceWebProps) {
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
               <Button
                 size="lg"
-                className="glass-lg hover:glass-glow text-lg px-8 py-6 group"
+                className="glass-lg hover:glass-glow text-lg px-8 py-6 group text-foreground font-bold border-2 border-accent/50 hover:border-accent"
                 onClick={() => onNavigate('contact')}
               >
                 Start Your Project
@@ -108,7 +118,7 @@ export default function ServiceWeb({ onNavigate }: ServiceWebProps) {
       </section>
 
       {/* Features Section */}
-      <section className="py-24 bg-background">
+      <section className="py-24 neon-section-bg">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Our Web Development Capabilities
@@ -136,7 +146,7 @@ export default function ServiceWeb({ onNavigate }: ServiceWebProps) {
       </section>
 
       {/* Use Cases Section */}
-      <section className="py-24 bg-card">
+      <section className="py-24 neon-section-bg-alt">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             What We Build
@@ -161,28 +171,50 @@ export default function ServiceWeb({ onNavigate }: ServiceWebProps) {
       </section>
 
       {/* Technology Stack */}
-      <section className="py-24 bg-background">
+      <section className="py-24 neon-section-bg">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Technology Stack
           </h2>
+        </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {technologies.map((tech, idx) => (
-              <Card
-                key={idx}
-                className="glass-lg p-6 text-center hover-glass animate-fade-in-up"
-                style={{ animationDelay: `${idx * 0.05}s` }}
-              >
-                <p className="font-semibold">{tech}</p>
-              </Card>
-            ))}
+        {/* Train Row 1 */}
+        <div className="train-track mb-4">
+          <div className="train-belt">
+            {[...technologies, ...technologies, ...technologies].map((tech, idx) => {
+              const TechIcon = tech.icon;
+              return (
+                <div key={idx} className="train-card">
+                  <div className="train-card-icon">
+                    <TechIcon className="text-accent" size={20} />
+                  </div>
+                  <span className="font-semibold text-sm text-foreground">{tech.name}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Train Row 2 (reverse direction) */}
+        <div className="train-track">
+          <div className="train-belt train-belt--reverse">
+            {[...technologies.slice().reverse(), ...technologies.slice().reverse(), ...technologies.slice().reverse()].map((tech, idx) => {
+              const TechIcon = tech.icon;
+              return (
+                <div key={idx} className="train-card">
+                  <div className="train-card-icon">
+                    <TechIcon className="text-accent" size={20} />
+                  </div>
+                  <span className="font-semibold text-sm text-foreground">{tech.name}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Process Section */}
-      <section className="py-24 bg-card">
+      <section className="py-24 neon-section-bg-alt">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Our Development Process

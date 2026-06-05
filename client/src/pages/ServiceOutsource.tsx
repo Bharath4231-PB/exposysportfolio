@@ -118,7 +118,7 @@ export default function ServiceOutsource({ onNavigate }: ServiceOutsourceProps) 
       </section>
 
       {/* Features Section */}
-      <section className="py-24 bg-background">
+      <section className="py-24 neon-section-bg">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Why Choose Our Outsourcing Services
@@ -146,33 +146,38 @@ export default function ServiceOutsource({ onNavigate }: ServiceOutsourceProps) 
       </section>
 
       {/* Services Offered */}
-      <section className="py-24 bg-card">
+      <section className="py-24 neon-section-bg-alt">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Services We Offer
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {services.map((service, idx) => (
-              <Card
-                key={idx}
-                className="glass-lg p-6 hover-glass animate-fade-in-up"
-                style={{ animationDelay: `${idx * 0.05}s` }}
-              >
-                <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0 mt-1">
-                    <div className="w-2 h-2 rounded-full bg-accent" />
-                  </div>
-                  <p className="font-semibold text-lg">{service}</p>
+          <div className="train-track mb-4">
+            <div className="train-belt">
+              {[...services, ...services].map((service, idx) => (
+                <div key={idx} className="train-card" style={{ width: 'auto', padding: '12px 24px' }}>
+                  <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0" />
+                  <span className="font-semibold text-sm text-foreground whitespace-nowrap">{service}</span>
                 </div>
-              </Card>
-            ))}
+              ))}
+            </div>
+          </div>
+          
+          <div className="train-track">
+            <div className="train-belt train-belt--reverse">
+              {[...services.slice().reverse(), ...services.slice().reverse()].map((service, idx) => (
+                <div key={idx} className="train-card" style={{ width: 'auto', padding: '12px 24px' }}>
+                  <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0" />
+                  <span className="font-semibold text-sm text-foreground whitespace-nowrap">{service}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Benefits Section */}
-      <section className="py-24 bg-background">
+      <section className="py-24 neon-section-bg">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Key Benefits
@@ -197,7 +202,7 @@ export default function ServiceOutsource({ onNavigate }: ServiceOutsourceProps) 
       </section>
 
       {/* Engagement Models */}
-      <section className="py-24 bg-card">
+      <section className="py-24 neon-section-bg-alt">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Flexible Engagement Models

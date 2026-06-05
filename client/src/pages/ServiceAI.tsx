@@ -106,7 +106,7 @@ export default function ServiceAI({ onNavigate }: ServiceAIProps) {
       </section>
 
       {/* Features Section */}
-      <section className="py-24 bg-background">
+      <section className="py-24 neon-section-bg">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Our AI Capabilities
@@ -134,7 +134,7 @@ export default function ServiceAI({ onNavigate }: ServiceAIProps) {
       </section>
 
       {/* Use Cases Section */}
-      <section className="py-24 bg-card">
+      <section className="py-24 neon-section-bg-alt">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Real-World Applications
@@ -164,21 +164,37 @@ export default function ServiceAI({ onNavigate }: ServiceAIProps) {
       </section>
 
       {/* Technology Stack */}
-      <section className="py-24 bg-background">
+      <section className="py-24 neon-section-bg">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Technology Stack
           </h2>
+        </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {['TensorFlow', 'PyTorch', 'Scikit-learn', 'Apache Spark', 'AWS SageMaker', 'Google Cloud AI', 'Azure ML', 'Kubernetes'].map((tech, idx) => (
-              <Card
-                key={idx}
-                className="glass-lg p-6 text-center hover-glass animate-fade-in-up"
-                style={{ animationDelay: `${idx * 0.05}s` }}
-              >
-                <p className="font-semibold">{tech}</p>
-              </Card>
+        {/* Train Row */}
+        <div className="train-track mb-4">
+          <div className="train-belt">
+            {[...['TensorFlow', 'PyTorch', 'Scikit-learn', 'Apache Spark', 'AWS SageMaker', 'Google Cloud AI', 'Azure ML', 'Kubernetes'], ...['TensorFlow', 'PyTorch', 'Scikit-learn', 'Apache Spark', 'AWS SageMaker', 'Google Cloud AI', 'Azure ML', 'Kubernetes'], ...['TensorFlow', 'PyTorch', 'Scikit-learn', 'Apache Spark', 'AWS SageMaker', 'Google Cloud AI', 'Azure ML', 'Kubernetes']].map((tech, idx) => (
+              <div key={idx} className="train-card">
+                <div className="train-card-icon">
+                  <Brain className="text-accent" size={20} />
+                </div>
+                <span className="font-semibold text-sm text-foreground">{tech}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Train Row 2 (reverse) */}
+        <div className="train-track">
+          <div className="train-belt train-belt--reverse">
+            {[...['Kubernetes', 'Azure ML', 'Google Cloud AI', 'AWS SageMaker', 'Apache Spark', 'Scikit-learn', 'PyTorch', 'TensorFlow'], ...['Kubernetes', 'Azure ML', 'Google Cloud AI', 'AWS SageMaker', 'Apache Spark', 'Scikit-learn', 'PyTorch', 'TensorFlow'], ...['Kubernetes', 'Azure ML', 'Google Cloud AI', 'AWS SageMaker', 'Apache Spark', 'Scikit-learn', 'PyTorch', 'TensorFlow']].map((tech, idx) => (
+              <div key={idx} className="train-card">
+                <div className="train-card-icon">
+                  <Zap className="text-accent" size={20} />
+                </div>
+                <span className="font-semibold text-sm text-foreground">{tech}</span>
+              </div>
             ))}
           </div>
         </div>

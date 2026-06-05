@@ -88,7 +88,7 @@ export default function ServiceSoftware({ onNavigate }: ServiceSoftwareProps) {
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
               <Button
                 size="lg"
-                className="glass-lg hover:glass-glow text-lg px-8 py-6 group"
+                className="glass-lg hover:glass-glow text-lg px-8 py-6 group text-foreground font-bold border-2 border-accent/50 hover:border-accent"
                 onClick={() => onNavigate('contact')}
               >
                 Start Your Project
@@ -108,7 +108,7 @@ export default function ServiceSoftware({ onNavigate }: ServiceSoftwareProps) {
       </section>
 
       {/* Features Section */}
-      <section className="py-24 bg-background">
+      <section className="py-24 neon-section-bg">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Our Development Approach
@@ -136,7 +136,7 @@ export default function ServiceSoftware({ onNavigate }: ServiceSoftwareProps) {
       </section>
 
       {/* Services Section */}
-      <section className="py-24 bg-card">
+      <section className="py-24 neon-section-bg-alt">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Software Solutions We Deliver
@@ -161,28 +161,42 @@ export default function ServiceSoftware({ onNavigate }: ServiceSoftwareProps) {
       </section>
 
       {/* Platforms Section */}
-      <section className="py-24 bg-background">
+      <section className="py-24 neon-section-bg">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Platforms We Support
           </h2>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {platforms.map((platform, idx) => (
-              <Card
-                key={idx}
-                className="glass-lg p-6 text-center hover-glass animate-fade-in-up"
-                style={{ animationDelay: `${idx * 0.05}s` }}
-              >
-                <p className="font-semibold">{platform}</p>
-              </Card>
-            ))}
+          <div className="train-track mb-4">
+            <div className="train-belt">
+              {[...platforms, ...platforms].map((platform, idx) => (
+                <div key={idx} className="train-card">
+                  <div className="train-card-icon">
+                    <Code2 className="text-accent" size={20} />
+                  </div>
+                  <span className="font-semibold text-sm text-foreground">{platform}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          
+          <div className="train-track">
+            <div className="train-belt train-belt--reverse">
+              {[...platforms.slice().reverse(), ...platforms.slice().reverse()].map((platform, idx) => (
+                <div key={idx} className="train-card">
+                  <div className="train-card-icon">
+                    <Zap className="text-accent" size={20} />
+                  </div>
+                  <span className="font-semibold text-sm text-foreground">{platform}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Quality Assurance Section */}
-      <section className="py-24 bg-card">
+      <section className="py-24 neon-section-bg-alt">
         <div className="container">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center animate-fade-in-up">
             Quality Assurance & Testing

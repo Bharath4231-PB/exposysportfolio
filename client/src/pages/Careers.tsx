@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Briefcase, MapPin, CheckCircle2 } from 'lucide-react';
+import { Briefcase, MapPin, CheckCircle2, DollarSign, Heart, Clock, Laptop, Sparkles, Wrench, BookOpen, Folder, TrendingUp, Users } from 'lucide-react';
 import { useState } from 'react';
 import { trpc } from '@/lib/trpc';
 import { toast } from 'sonner';
@@ -10,6 +10,35 @@ import { toast } from 'sonner';
 interface CareersProps {
   onNavigate: (section: string) => void;
 }
+
+const benefitColors = [
+  'var(--gradient-violet)',
+  'var(--gradient-cyan)',
+  'var(--gradient-rose)',
+  'var(--gradient-emerald)',
+  'var(--gradient-amber)',
+  'var(--gradient-indigo)',
+  'var(--gradient-pink)',
+  'var(--gradient-teal)',
+];
+
+const getBenefitIcon = (benefit: string, idx: number) => {
+  const color = benefitColors[idx % benefitColors.length];
+  const lower = benefit.toLowerCase();
+  const cls = "flex-shrink-0";
+  const style = { color };
+  if (lower.includes('salary')) return <DollarSign size={18} className={cls} style={style} />;
+  if (lower.includes('health') || lower.includes('insurance')) return <Heart size={18} className={cls} style={style} />;
+  if (lower.includes('hours') || lower.includes('time') || lower.includes('flexible')) return <Clock size={18} className={cls} style={style} />;
+  if (lower.includes('remote') || lower.includes('home')) return <Laptop size={18} className={cls} style={style} />;
+  if (lower.includes('creative') || lower.includes('freedom') || lower.includes('culture')) return <Sparkles size={18} className={cls} style={style} />;
+  if (lower.includes('tools') || lower.includes('software') || lower.includes('latest')) return <Wrench size={18} className={cls} style={style} />;
+  if (lower.includes('team') || lower.includes('collaborative')) return <Users size={18} className={cls} style={style} />;
+  if (lower.includes('learning') || lower.includes('opportunities')) return <BookOpen size={18} className={cls} style={style} />;
+  if (lower.includes('projects')) return <Folder size={18} className={cls} style={style} />;
+  if (lower.includes('growth') || lower.includes('career')) return <TrendingUp size={18} className={cls} style={style} />;
+  return <CheckCircle2 size={18} className={cls} style={style} />;
+};
 
 export default function Careers({ onNavigate }: CareersProps) {
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
@@ -56,6 +85,7 @@ export default function Careers({ onNavigate }: CareersProps) {
       description: 'We are looking for experienced Python developers to build scalable web applications.',
       requirements: ['3+ years Python experience', 'Django expertise', 'REST API development', 'Database design', 'Git proficiency'],
       benefits: ['Competitive salary', 'Health insurance', 'Flexible hours', 'Remote work options'],
+      accent: 'var(--gradient-violet)',
     },
     {
       id: '3d-animator',
@@ -65,6 +95,7 @@ export default function Careers({ onNavigate }: CareersProps) {
       description: 'Create stunning 3D animations and visual effects for our projects.',
       requirements: ['5+ years 3D animation experience', 'Blender/Maya proficiency', 'VFX knowledge', 'Motion graphics', 'Portfolio required'],
       benefits: ['Competitive salary', 'Creative freedom', 'Latest tools', 'Collaborative team'],
+      accent: 'var(--gradient-cyan)',
     },
     {
       id: 'web-dev',
@@ -74,17 +105,33 @@ export default function Careers({ onNavigate }: CareersProps) {
       description: 'Build modern, responsive web applications using latest technologies.',
       requirements: ['3+ years web development', 'React/Vue expertise', 'TypeScript', 'CSS/Tailwind', 'API integration'],
       benefits: ['Competitive salary', 'Learning opportunities', 'Team projects', 'Career growth'],
+      accent: 'var(--gradient-rose)',
     },
   ];
 
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-b from-card to-background">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 animate-fade-in-up">Careers</h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto animate-fade-in-up">
+      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden py-20">
+        {/* Background blobs */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute w-96 h-96 bg-[var(--gradient-violet)]/15 rounded-full blur-[80px] animate-float" style={{ top: '10%', left: '10%' }} />
+          <div className="absolute w-96 h-96 bg-[var(--gradient-cyan)]/10 rounded-full blur-[80px] animate-float" style={{ bottom: '10%', right: '10%', animationDelay: '2s' }} />
+          <div className="absolute w-64 h-64 bg-[var(--gradient-rose)]/8 rounded-full blur-[60px] animate-float" style={{ top: '50%', right: '30%', animationDelay: '4s' }} />
+        </div>
+
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/careers_hero.png"
+            alt="Careers Hero"
+            className="w-full h-full object-cover opacity-30 interactive-img"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[var(--background)]/80 via-[var(--background)]/60 to-[var(--background)]" />
+        </div>
+        <div className="container relative z-10">
+          <div className="max-w-3xl mx-auto text-center glass-lg p-10 rounded-3xl border border-[var(--gradient-violet)]/10 shadow-2xl backdrop-blur-2xl gradient-border-card">
+            <h1 className="text-5xl md:text-6xl font-bold mb-6 animate-fade-in-up text-[#1a1033]"><span className="text-gradient">Careers</span></h1>
+            <p className="text-xl text-muted-foreground mx-auto animate-fade-in-up">
               Join our team and help build the future of technology
             </p>
           </div>
@@ -92,30 +139,31 @@ export default function Careers({ onNavigate }: CareersProps) {
       </section>
 
       {/* Job Listings */}
-      <section className="py-20 bg-background">
+      <section className="py-20 neon-section-bg">
         <div className="container">
-          <h2 className="text-4xl font-bold mb-12 text-center">Open Positions</h2>
+          <h2 className="text-4xl font-bold mb-12 text-center text-[#1a1033]">Open <span className="text-gradient">Positions</span></h2>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Job List */}
             <div className="lg:col-span-1 space-y-4">
               {jobs.map((job) => (
                 <Card
                   key={job.id}
-                  className={`p-6 border-border cursor-pointer transition-all-smooth ${
+                  className={`p-6 cursor-pointer transition-all duration-300 rounded-2xl gradient-border-card ${
                     selectedJob === job.id
-                      ? 'border-accent bg-accent/5'
-                      : 'hover:border-accent hover:shadow-md'
+                      ? 'glass-lg shadow-[0_8px_30px_rgba(124,58,237,0.12)] -translate-y-1'
+                      : 'glass-lg hover:shadow-[0_8px_30px_rgba(124,58,237,0.08)] hover:-translate-y-1'
                   }`}
+                  style={selectedJob === job.id ? { borderColor: `${job.accent}30` } : {}}
                   onClick={() => setSelectedJob(job.id)}
                 >
-                  <h3 className="font-bold mb-2">{job.title}</h3>
+                  <h3 className="font-bold mb-2 text-[#1a1033]">{job.title}</h3>
                   <div className="space-y-1 text-sm text-muted-foreground">
                     <p className="flex items-center gap-2">
-                      <MapPin size={16} />
+                      <MapPin size={16} style={{ color: job.accent }} />
                       {job.location}
                     </p>
                     <p className="flex items-center gap-2">
-                      <Briefcase size={16} />
+                      <Briefcase size={16} style={{ color: job.accent }} />
                       {job.type}
                     </p>
                   </div>
@@ -126,41 +174,41 @@ export default function Careers({ onNavigate }: CareersProps) {
             {/* Job Details */}
             <div className="lg:col-span-2">
               {selectedJob ? (
-                <Card className="p-8 border-border animate-fade-in-up">
+                <Card className="p-8 glass-lg animate-fade-in-up rounded-3xl border border-[var(--gradient-violet)]/10 gradient-border-card">
                   {(() => {
                     const job = jobs.find((j) => j.id === selectedJob);
                     if (!job) return null;
                     return (
                       <>
-                        <h2 className="text-3xl font-bold mb-4">{job.title}</h2>
+                        <h2 className="text-3xl font-bold mb-4 text-[#1a1033]">{job.title}</h2>
                         <div className="flex flex-wrap gap-4 mb-6">
                           <div className="flex items-center gap-2">
-                            <MapPin className="text-accent" size={20} />
+                            <MapPin size={20} style={{ color: job.accent }} />
                             <span>{job.location}</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Briefcase className="text-accent" size={20} />
+                            <Briefcase size={20} style={{ color: job.accent }} />
                             <span>{job.type}</span>
                           </div>
                         </div>
 
                         <p className="text-lg text-muted-foreground mb-6">{job.description}</p>
 
-                        <h3 className="text-xl font-bold mb-4">Requirements</h3>
+                        <h3 className="text-xl font-bold mb-4 text-[#1a1033]">Requirements</h3>
                         <ul className="space-y-2 mb-6">
                           {job.requirements.map((req, idx) => (
                             <li key={idx} className="flex items-center gap-2">
-                              <CheckCircle2 size={18} className="text-accent flex-shrink-0" />
+                              <CheckCircle2 size={18} className="flex-shrink-0" style={{ color: job.accent }} />
                               <span>{req}</span>
                             </li>
                           ))}
                         </ul>
 
-                        <h3 className="text-xl font-bold mb-4">Benefits</h3>
+                        <h3 className="text-xl font-bold mb-4 text-[#1a1033]">Benefits</h3>
                         <ul className="space-y-2">
                           {job.benefits.map((benefit, idx) => (
                             <li key={idx} className="flex items-center gap-2">
-                              <CheckCircle2 size={18} className="text-accent flex-shrink-0" />
+                              {getBenefitIcon(benefit, idx)}
                               <span>{benefit}</span>
                             </li>
                           ))}
@@ -168,7 +216,7 @@ export default function Careers({ onNavigate }: CareersProps) {
 
                         <Button
                           size="lg"
-                          className="w-full mt-8 bg-accent hover:bg-accent/90 text-accent-foreground"
+                          className="w-full mt-8 btn-gradient text-white rounded-2xl font-semibold"
                           onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })}
                         >
                           Apply Now
@@ -178,7 +226,7 @@ export default function Careers({ onNavigate }: CareersProps) {
                   })()}
                 </Card>
               ) : (
-                <Card className="p-8 border-border text-center">
+                <Card className="p-8 glass-lg text-center rounded-3xl border border-[var(--gradient-violet)]/8">
                   <p className="text-muted-foreground text-lg">Select a position to view details</p>
                 </Card>
               )}
@@ -188,51 +236,54 @@ export default function Careers({ onNavigate }: CareersProps) {
       </section>
 
       {/* Application Form */}
-      <section className="py-20 bg-card">
+      <section className="py-20 neon-section-bg-alt">
         <div className="container max-w-2xl">
-          <h2 className="text-4xl font-bold mb-12 text-center">Apply for Position</h2>
-          <Card className="p-8 border-border">
+          <h2 className="text-4xl font-bold mb-12 text-center text-[#1a1033]">Apply for <span className="text-gradient">Position</span></h2>
+          <Card className="p-8 glass-lg rounded-3xl border border-[var(--gradient-violet)]/10 gradient-border-card">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold mb-2">Full Name *</label>
+                  <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Full Name *</label>
                   <Input
                     type="text"
                     placeholder="Your name"
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     required
+                    className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2">Email *</label>
+                  <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Email *</label>
                   <Input
                     type="email"
                     placeholder="your@email.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
+                    className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold mb-2">Phone *</label>
+                  <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Phone *</label>
                   <Input
                     type="tel"
                     placeholder="+91 XXXXXXXXXX"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     required
+                    className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2">Position *</label>
+                  <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Position *</label>
                   <select
                     value={formData.position}
                     onChange={(e) => setFormData({ ...formData, position: e.target.value })}
-                    className="w-full px-3 py-2 border border-border rounded-md bg-background"
+                    className="w-full px-3 py-2 border border-[var(--gradient-violet)]/15 rounded-xl bg-white/60 backdrop-blur-md focus:border-[var(--gradient-violet)]/40 transition-colors"
                     required
                   >
                     {jobs.map((job) => (
@@ -245,40 +296,43 @@ export default function Careers({ onNavigate }: CareersProps) {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold mb-2">Years of Experience *</label>
+                <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Years of Experience *</label>
                 <Input
                   type="text"
                   placeholder="e.g., 5 years"
                   value={formData.experience}
                   onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
                   required
+                  className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold mb-2">Resume / Portfolio Link</label>
+                <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Resume / Portfolio Link</label>
                 <Input
                   type="url"
                   placeholder="https://..."
                   value={formData.resume}
                   onChange={(e) => setFormData({ ...formData, resume: e.target.value })}
+                  className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold mb-2">Cover Letter</label>
+                <label className="block text-sm font-semibold mb-2 text-[#1a1033]">Cover Letter</label>
                 <Textarea
                   placeholder="Tell us why you are a great fit for this role..."
                   value={formData.coverLetter}
                   onChange={(e) => setFormData({ ...formData, coverLetter: e.target.value })}
                   rows={5}
+                  className="rounded-xl border-[var(--gradient-violet)]/15 focus:border-[var(--gradient-violet)]/40"
                 />
               </div>
 
               <Button
                 type="submit"
                 size="lg"
-                className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
+                className="w-full btn-gradient text-white rounded-2xl font-semibold"
                 disabled={submitApplication.isPending}
               >
                 {submitApplication.isPending ? 'Submitting...' : 'Submit Application'}

@@ -1,103 +1,399 @@
-.advanced-loader {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin: 0.25rem 0;
+/* =========================
+   BIOWEAPON FONT
+========================= */
+
+@font-face {
+    font-family: 'Bioweapon';
+    src: url('/fonts/bioweapon.ttf') format('truetype');
+    font-display: swap;
 }
 
-.advanced-loader svg.inline-block {
-  display: inline-block;
+/* =========================
+   LOADER SCREEN
+========================= */
+
+.loader-screen {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    /* Animated aurora gradient background */
+    background: linear-gradient(
+        135deg,
+        #f8f5ff 0%,
+        #ede5ff 20%,
+        #e0f7ff 40%,
+        #fce7f3 60%,
+        #e0e7ff 80%,
+        #f8f5ff 100%
+    );
+    background-size: 400% 400%;
+    animation: loader-aurora 8s ease infinite;
+
+    z-index: 99999;
+
+    /* Smooth exit */
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s ease;
+    will-change: opacity, visibility;
 }
 
-.advanced-loader .dash {
-  animation: dashArray 2s ease-in-out infinite,
-    dashOffset 2s linear infinite;
+/* Floating orbs */
+.loader-screen::before,
+.loader-screen::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+    animation: loader-orb-float 6s ease-in-out infinite;
 }
 
-.advanced-loader .spin {
-  animation: spinDashArray 2s ease-in-out infinite,
-    spin 8s ease-in-out infinite,
-    dashOffset 2s linear infinite;
-  transform-origin: center;
+.loader-screen::before {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.35), transparent 70%);
+    top: 15%;
+    left: 15%;
+    animation-delay: 0s;
 }
 
-@keyframes dashArray {
-  0% {
-    stroke-dasharray: 0 1 359 0;
-  }
-
-  50% {
-    stroke-dasharray: 0 359 1 0;
-  }
-
-  100% {
-    stroke-dasharray: 359 1 0 0;
-  }
+.loader-screen::after {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.3), transparent 70%);
+    bottom: 20%;
+    right: 15%;
+    animation-delay: 3s;
 }
 
-@keyframes spinDashArray {
-  0% {
-    stroke-dasharray: 270 90;
-  }
-
-  50% {
-    stroke-dasharray: 0 360;
-  }
-
-  100% {
-    stroke-dasharray: 270 90;
-  }
-}
-
-@keyframes dashOffset {
-  0% {
-    stroke-dashoffset: 365;
-  }
-
-  100% {
-    stroke-dashoffset: 5;
-  }
-}
-
-@keyframes spin {
-  0% {
-    rotate: 0deg;
-  }
-
-  12.5%,
-  25% {
-    rotate: 270deg;
-  }
-
-  37.5%,
-  50% {
-    rotate: 540deg;
-  }
-
-  62.5%,
-  75% {
-    rotate: 810deg;
-  }
-
-  87.5%,
-  100% {
-    rotate: 1080deg;
-  }
-}
-
-/* Smooth fade-in animation for text */
-@keyframes fadeInScale {
-  from {
+.loader-screen.hide {
     opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+    visibility: hidden;
+    pointer-events: none;
 }
 
-.advanced-loader + div {
-  animation: fadeInScale 0.8s ease-out forwards;
+/* =========================
+   WRAPPER
+========================= */
+
+.loader-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    min-height: 120px;
+    z-index: 2;
+
+    transform: scale(1.05) translate3d(0, 0, 0);
+
+    user-select: none;
+    
+    will-change: transform, opacity;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Zoom In Text Very Smooth Effect on Exit */
+.loader-screen.hide .loader-wrapper {
+    transform: scale(7.5) translate3d(0, 0, 0);
+    opacity: 0;
+}
+
+/* =========================
+   LETTER STYLE
+========================= */
+
+.loader-letter {
+    display: inline-block;
+
+    font-family: 'Bioweapon', 'Space Grotesk', serif;
+    text-transform: uppercase;
+
+    font-size: 3.2rem;
+    letter-spacing: 5px;
+
+    opacity: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7C3AED,
+            #06B6D4,
+            #EC4899,
+            #7C3AED,
+            #06B6D4
+        );
+
+    background-size: 400% 400%;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+
+    animation:
+        loader-letter-anim 3.6s infinite ease-in-out,
+        gradientMove 4s linear infinite;
+
+    z-index: 2;
+    
+    will-change: transform, opacity;
+}
+
+.space {
+    width: 25px;
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+
+.loader-progress-container {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.loader-progress-track {
+    width: 200px;
+    height: 3px;
+    background: rgba(124, 58, 237, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.loader-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7C3AED, #06B6D4, #EC4899, #7C3AED);
+    background-size: 300% 100%;
+    border-radius: 4px;
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.6);
+    animation: loader-progress 3.2s cubic-bezier(0.4, 0, 0.2, 1) forwards, gradientShiftBar 2.5s linear infinite;
+}
+
+.loader-progress-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #7C3AED, #06B6D4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: loader-fade-in-text 2s cubic-bezier(0.4, 0, 0.2, 1);
+    text-shadow: 0 0 10px rgba(124, 58, 237, 0.4);
+}
+
+/* =========================
+   LIGHT SCAN EFFECT
+========================= */
+
+.loader {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    mask:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 12px,
+            black 13px,
+            black 15px
+        );
+    -webkit-mask:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 12px,
+            black 13px,
+            black 15px
+        );
+}
+
+.loader::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, transparent 55%),
+        radial-gradient(circle, rgba(6, 182, 212, 0.25) 0%, transparent 55%),
+        radial-gradient(circle, rgba(236, 72, 153, 0.2) 0%, transparent 55%);
+
+    mask:
+        radial-gradient(
+            circle at center,
+            transparent 0%,
+            transparent 15%,
+            black 30%
+        );
+    -webkit-mask:
+        radial-gradient(
+            circle at center,
+            transparent 0%,
+            transparent 15%,
+            black 30%
+        );
+
+    animation:
+        transform-animation 3s infinite alternate ease-in-out,
+        opacity-animation 3.6s infinite ease-in-out;
+        
+    will-change: transform, opacity;
+}
+
+/* =========================
+   LETTER DELAYS
+========================= */
+
+.loader-letter:nth-child(1) { animation-delay: 0.05s; }
+.loader-letter:nth-child(2) { animation-delay: 0.1s; }
+.loader-letter:nth-child(3) { animation-delay: 0.15s; }
+.loader-letter:nth-child(4) { animation-delay: 0.2s; }
+.loader-letter:nth-child(5) { animation-delay: 0.25s; }
+.loader-letter:nth-child(6) { animation-delay: 0.3s; }
+.loader-letter:nth-child(7) { animation-delay: 0.35s; }
+.loader-letter:nth-child(8) { animation-delay: 0.4s; }
+.loader-letter:nth-child(9) { animation-delay: 0.45s; }
+.loader-letter:nth-child(10) { animation-delay: 0.5s; }
+.loader-letter:nth-child(11) { animation-delay: 0.55s; }
+.loader-letter:nth-child(12) { animation-delay: 0.6s; }
+.loader-letter:nth-child(13) { animation-delay: 0.65s; }
+.loader-letter:nth-child(14) { animation-delay: 0.7s; }
+.loader-letter:nth-child(15) { animation-delay: 0.75s; }
+.loader-letter:nth-child(16) { animation-delay: 0.8s; }
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes loader-aurora {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 100%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 0%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes loader-orb-float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.1); }
+    66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+@keyframes loader-letter-anim {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(1);
+    }
+
+    15% {
+        opacity: 1;
+        transform: scale(1.12) translateY(-4px);
+        text-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 400% 50%; }
+}
+
+@keyframes gradientShiftBar {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+@keyframes loader-progress {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+@keyframes loader-fade-in-text {
+    0% { opacity: 0; transform: translateY(5px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes transform-animation {
+    0% { transform: translateX(-35%); }
+    100% { transform: translateX(35%); }
+}
+
+@keyframes opacity-animation {
+    0%, 100% { opacity: 0; }
+    35% { opacity: 0.9; }
+    70% { opacity: 0.3; }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+    .loader-wrapper {
+        transform: scale(0.95) translate3d(0, 0, 0);
+    }
+    
+    .loader-screen.hide .loader-wrapper {
+        transform: scale(6.2) translate3d(0, 0, 0);
+    }
+
+    .loader-letter {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+    }
+
+    .space {
+        width: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .loader-wrapper {
+        transform: scale(0.9) translate3d(0, 0, 0);
+        padding: 20px;
+    }
+    
+    .loader-screen.hide .loader-wrapper {
+        transform: scale(4.8) translate3d(0, 0, 0);
+    }
+
+    .loader-letter {
+        font-size: 1.75rem;
+        letter-spacing: 3px;
+    }
+
+    .space {
+        width: 12px;
+    }
+
+    .loader-progress-track {
+        width: 150px;
+    }
 }

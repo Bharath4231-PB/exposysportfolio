@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import TiltCard from '@/components/ui/TiltCard';
 import { CheckCircle2, Code2, Globe, Zap, ArrowRight } from 'lucide-react';
 
 interface ServicesProps {
@@ -12,113 +12,140 @@ export default function Services({ onNavigate }: ServicesProps) {
       id: 'software',
       icon: Code2,
       title: 'Software Development',
-      description: 'We design and develop products that wow users with fast delivery, security, and high quality standards.',
-      features: ['Fast Delivery', 'Security', 'High Quality Standards', 'Enterprise Applications', 'Desktop Applications', 'Mobile Applications'],
+      description: 'We design and develop premium software products that excel in performance, safety, and high-quality standards.',
+      features: ['Fast Delivery Systems', 'Enterprise Security', 'High Quality Standards', 'Custom Enterprise Apps', 'Desktop Applications', 'Mobile Solutions'],
+      gradient: 'from-[var(--gradient-violet)] to-[var(--gradient-indigo)]',
+      iconBg: 'bg-[var(--gradient-violet)]/10',
+      iconColor: 'text-[var(--gradient-violet)]',
+      checkColor: 'text-[var(--gradient-violet)]',
     },
     {
       id: 'web',
       icon: Globe,
       title: 'Web Application Development',
-      description: 'Help brands grow through digital transformation with modern web technologies.',
-      features: ['Ecommerce Platforms', 'CMS Systems', 'SaaS Platforms', 'React Applications', 'Cloud Applications'],
+      description: 'Propelling digital transformation with highly scalable, state-of-the-art web architectures.',
+      features: ['E-Commerce Architectures', 'Dynamic SaaS Platforms', 'React & Next.js Systems', 'High-Performance APIs', 'Cloud-Native Deployment'],
+      gradient: 'from-[var(--gradient-cyan)] to-[var(--gradient-blue)]',
+      iconBg: 'bg-[var(--gradient-cyan)]/10',
+      iconColor: 'text-[var(--gradient-cyan)]',
+      checkColor: 'text-[var(--gradient-cyan)]',
     },
     {
       id: 'outsource',
       icon: Zap,
       title: 'IT Outsource Services',
-      description: 'Cost-effective and reliable IT outsourcing for startups and enterprises.',
-      features: ['Dedicated Teams', 'Full Stack Development', 'Technical Support', 'Cloud Services', 'QA Testing'],
+      description: 'Reliable, cost-effective tech outsourcing to extend and empower your core development teams.',
+      features: ['Dedicated Developer Squads', 'Full-Stack Technical Staff', 'Continuous QA & Support', 'Modern Tech Migrations', 'Product Engineering'],
+      gradient: 'from-[var(--gradient-rose)] to-[var(--gradient-violet)]',
+      iconBg: 'bg-[var(--gradient-rose)]/10',
+      iconColor: 'text-[var(--gradient-rose)]',
+      checkColor: 'text-[var(--gradient-rose)]',
     },
   ];
 
   const serviceShowcases = [
     {
       title: 'AI & Machine Learning',
-      image: '/manus-storage/ai-project-showcase_842537c9.png',
+      image: '/images/ai_showcase.png',
+      frameClass: 'image-frame-animated',
     },
     {
       title: 'Data Science & Analytics',
-      image: '/manus-storage/data-science-project_93d3bffe.png',
+      image: '/images/data_showcase.png',
+      frameClass: 'image-frame',
     },
     {
       title: 'Web Development',
-      image: '/manus-storage/web-development-showcase_f21f8258.png',
+      image: '/images/web_showcase.png',
+      frameClass: 'image-frame-corners',
     },
   ];
 
   const specializations = [
     {
       title: 'Research & Development',
-      description: 'Innovative solutions for startups and enterprises.',
-      offerings: ['Domain Hosting', 'Ecommerce Development', 'Mobile App Development', 'Quality Analysis', 'Strategic Digital Marketing', 'Maintenance and Support'],
+      description: 'Pioneering custom technology strategies and architectures for startup growth and enterprises.',
+      offerings: ['Dynamic Domain Setup', 'Custom E-Commerce Hubs', 'Mobile App Prototyping', 'Rigorous Quality Audits', 'Strategic Digital Growth', 'Ongoing Tech Maintenances'],
+      dotColor: 'bg-[var(--gradient-violet)]',
     },
     {
       title: 'AI & Machine Learning',
-      description: 'Cutting-edge AI and ML solutions for intelligent automation.',
-      offerings: ['Computer Vision', 'Natural Language Processing', 'Predictive Analytics', 'Chatbots', 'Recommendation Systems', 'Deep Learning Models'],
+      description: 'Deploying neural logic models to drive business automation and predictive insight generation.',
+      offerings: ['Computer Vision Systems', 'Natural Language Processing', 'Deep Predictive Models', 'Intelligent Chat Agents', 'Algorithmic Recommendations', 'Neural Net Training'],
+      dotColor: 'bg-[var(--gradient-cyan)]',
     },
     {
       title: 'Data Science & Analytics',
-      description: 'Transform your data into actionable insights.',
-      offerings: ['Data Analysis', 'Business Intelligence', 'Data Visualization', 'Big Data Processing', 'Data Mining', 'Predictive Modeling'],
+      description: 'Consolidating and parsing complex data streams into clean, actionable visual representations.',
+      offerings: ['Big Data Processing Pipelines', 'Business Intelligence Panels', 'Interactive Data Visuals', 'Data Mining Frameworks', 'Custom Analytical Modellers', 'Anomaly Detectors'],
+      dotColor: 'bg-[var(--gradient-rose)]',
     },
   ];
 
   return (
-    <div className="w-full">
-      {/* Hero Section */}
-      <section className="py-20 bg-white relative overflow-hidden">
+    <div className="w-full relative overflow-hidden">
+      {/* High-tech grid background overlay */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(124,58,237,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(124,58,237,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
+
+      {/* Header Section */}
+      <section className="py-16 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/software-dev-showcase-5vaYSosyhB7Atymzef2XLf.webp"
+            src="/images/web_showcase.png"
             alt="Services Background"
             className="w-full h-full object-cover opacity-20"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-transparent to-white" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--gradient-violet)]/90 via-[var(--gradient-indigo)]/75 to-[var(--gradient-cyan)]/90" />
         </div>
-        <div className="container relative z-10">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 animate-fade-in-up">Our Services</h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto animate-fade-in-up">
-              Comprehensive technology solutions tailored to your business needs
+        <div className="container relative z-10 text-center">
+          <div className="max-w-xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-extrabold mb-3 text-white">Our Technical <span className="text-[var(--gradient-cyan)]">Services</span></h1>
+            <p className="text-base text-white/80 leading-relaxed">
+              Tailored high-performance software engineering and R&D solutions for businesses ready to scale.
             </p>
           </div>
         </div>
       </section>
 
       {/* Main Services */}
-      <section className="py-20 bg-background">
+      <section className="py-16 neon-section-bg">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
-            {services.map((service: any, index) => {
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <Card
+                <TiltCard
                   key={index}
-                  className="p-8 glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2 cursor-pointer group"
-                  style={{ animationDelay: `${index * 0.1}s` }}
+                  className="p-8 neon-card flex flex-col h-full cursor-pointer hover-reveal-glow"
                   onClick={() => onNavigate(`service-${service.id}`)}
                 >
-                  <div className="mb-4 p-3 bg-accent/10 w-fit rounded-lg group-hover:bg-accent/20 transition-colors">
-                    <Icon className="text-accent group-hover:scale-110 transition-transform" size={32} />
+                  <div className={`mb-6 p-4 ${service.iconBg} w-fit rounded-2xl`}>
+                    <Icon className={service.iconColor} size={32} />
                   </div>
-                  <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-                  <p className="text-muted-foreground mb-6">{service.description}</p>
-                  <div className="space-y-2 mb-6">
+                  <h3 className="text-2xl font-bold mb-3 text-foreground">{service.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">{service.description}</p>
+                  
+                  <div className="space-y-2.5 mb-8 mt-auto">
                     {service.features.map((feature: string, idx: number) => (
                       <div key={idx} className="flex items-center gap-2">
-                        <CheckCircle2 size={18} className="text-accent flex-shrink-0" />
-                        <span className="text-sm">{feature}</span>
+                        <CheckCircle2 size={16} className={`${service.checkColor} flex-shrink-0`} />
+                        <span className="text-sm text-foreground/80">{feature}</span>
                       </div>
                     ))}
                   </div>
-                  <Button variant="outline" className="w-full group-hover:border-accent" onClick={(e) => {
-                    e.stopPropagation();
-                    onNavigate(`service-${service.id}`);
-                  }}>
-                    Explore More <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
+
+                  <Button
+                    variant="outline"
+                    className="w-full py-5 neon-btn-outline group"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onNavigate(`service-${service.id}`);
+                    }}
+                  >
+                    Explore Details
+                    <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={16} />
                   </Button>
-                </Card>
+                </TiltCard>
               );
             })}
           </div>
@@ -126,74 +153,74 @@ export default function Services({ onNavigate }: ServicesProps) {
       </section>
 
       {/* Project Showcase */}
-      <section className="py-20 bg-background">
+      <section className="py-16 neon-section-bg-alt">
         <div className="container">
-          <h2 className="text-4xl font-bold mb-12 text-center">Project Showcase</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
+          <h2 className="text-3xl font-extrabold mb-12 text-center text-foreground">Innovative <span className="text-gradient">Showcases</span></h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {serviceShowcases.map((showcase, index) => (
-              <Card
-                key={index}
-                className="overflow-hidden glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2 cursor-pointer group"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="h-64 overflow-hidden bg-gradient-to-br from-accent/10 to-accent/5">
-                  <img
-                    src={showcase.image}
-                    alt={showcase.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold">{showcase.title}</h3>
-                </div>
-              </Card>
+              <div key={index} className="flex flex-col gap-4">
+                {showcase.frameClass === 'image-frame-animated' ? (
+                  <div className="image-frame-animated img-shimmer-hover">
+                    <div className="frame-inner">
+                      <img src={showcase.image} alt={showcase.title} className="w-full h-56 object-cover" />
+                    </div>
+                  </div>
+                ) : showcase.frameClass === 'image-frame-corners' ? (
+                  <div className="image-frame-corners img-shimmer-hover">
+                    <img src={showcase.image} alt={showcase.title} className="w-full h-56 object-cover" />
+                  </div>
+                ) : (
+                  <div className="image-frame img-shimmer-hover">
+                    <img src={showcase.image} alt={showcase.title} className="w-full h-56 object-cover" />
+                  </div>
+                )}
+                <h3 className="text-lg font-bold text-foreground text-center">{showcase.title}</h3>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Specializations */}
-      <section className="py-20 bg-card">
+      <section className="py-16 neon-section-bg">
         <div className="container">
-          <h2 className="text-4xl font-bold mb-12 text-center">Specialized Programs</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
+          <h2 className="text-3xl font-extrabold mb-12 text-center text-foreground">Specialized <span className="text-gradient">Programs</span></h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {specializations.map((spec, index) => (
-              <Card
+              <TiltCard
                 key={index}
-                className="p-8 glass-lg hover-glass transition-all-smooth hover:shadow-lg hover:-translate-y-2"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="p-8 glass-lg rounded-3xl border border-[var(--gradient-violet)]/8 shadow-md flex flex-col h-full gradient-border-card hover:-translate-y-2 transition-all duration-400"
               >
-                <h3 className="text-2xl font-bold mb-3">{spec.title}</h3>
-                <p className="text-muted-foreground mb-6">{spec.description}</p>
-                <div className="space-y-2">
-                  {(spec as any).offerings.map(
-                    (item: string, idx: number) => (
-                      <div key={idx} className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-accent rounded-full" />
-                        <span className="text-sm">{item}</span>
-                      </div>
-                    )
-                  )}
+                <h3 className="text-xl font-bold mb-3 text-foreground">{spec.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-6">{spec.description}</p>
+                <div className="space-y-2 mt-auto">
+                  {spec.offerings.map((item: string, idx: number) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <div className={`w-1.5 h-1.5 ${spec.dotColor} rounded-full`} />
+                      <span className="text-xs text-foreground/80">{item}</span>
+                    </div>
+                  ))}
                 </div>
-              </Card>
+              </TiltCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-accent text-accent-foreground">
-        <div className="container text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Get Started?</h2>
-          <p className="text-lg mb-8 opacity-90 max-w-2xl mx-auto">
-            Choose the service that best fits your needs and let's build something amazing together.
+      <section className="py-16 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-[var(--gradient-violet)] via-[var(--gradient-indigo)] to-[var(--gradient-cyan)] animate-aurora bg-[length:400%_400%]" />
+        <div className="container relative z-10 text-center">
+          <h2 className="text-3xl font-extrabold mb-4 text-white">Choose Your Solution</h2>
+          <p className="text-md opacity-90 max-w-lg mx-auto mb-8 text-white/80">
+            Reach out to our experts and discover how we can tailor our R&D methodologies to optimize your product roadmap.
           </p>
           <Button
             size="lg"
-            className="bg-accent-foreground text-accent hover:bg-accent-foreground/90"
+            className="bg-white hover:bg-white/90 text-[var(--gradient-violet)] rounded-2xl font-bold py-6 px-8 shadow-md hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)] transition-all duration-300"
             onClick={() => onNavigate('contact')}
           >
-            Contact Us
+            Contact Our Team
           </Button>
         </div>
       </section>

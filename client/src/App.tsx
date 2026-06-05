@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import AdvancedLoader from "@/components/AdvancedLoader";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { motion, AnimatePresence } from 'framer-motion';
+import { FloatingChatbot } from "@/components/FloatingChatbot";
 
 // Pages
 import Home from "@/pages/Home";
@@ -26,16 +28,19 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Lock scroll during loader
+    document.body.style.overflow = 'hidden';
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 3000);
+      document.body.style.overflow = 'auto';
+    }, 3200);
     return () => clearTimeout(timer);
   }, []);
 
   const handleNavigate = (section: string) => {
     setActiveSection(section);
-    // Scroll to top
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Scroll to top instantly so page transition starts clean
+    window.scrollTo(0, 0);
   };
 
   const renderSection = () => {
@@ -72,17 +77,29 @@ function App() {
 
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="light">
+      <ThemeProvider defaultTheme="light" switchable={false}>
         <AdvancedLoader isLoading={isLoading} />
         {!isLoading && (
           <TooltipProvider>
             <Toaster />
             <div className="flex flex-col min-h-screen">
               <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
-              <main className="flex-1">
-                {renderSection()}
+              <main className="flex-1 overflow-hidden relative">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeSection}
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -15 }}
+                    transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
+                    className="w-full h-full"
+                  >
+                    {renderSection()}
+                  </motion.div>
+                </AnimatePresence>
               </main>
               <Footer />
+              <FloatingChatbot />
             </div>
           </TooltipProvider>
         )}
