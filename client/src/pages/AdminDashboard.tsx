@@ -26,7 +26,10 @@ import {
   ResponsiveContainer, 
   PieChart, 
   Pie, 
-  Cell 
+  Cell,
+  AreaChart,
+  Area,
+  CartesianGrid
 } from 'recharts';
 import { authApi, adminApi } from '@/services/api';
 import { toast } from 'sonner';
@@ -202,6 +205,57 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
       name: key.toUpperCase(),
       value: counts[key],
       color: colors[key] || '#78909C'
+    }));
+  };
+
+  const getTimelineData = () => {
+    const dailyCounts: Record<string, number> = {};
+    const last7Days = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      return d.toISOString().split('T')[0];
+    }).reverse();
+
+    last7Days.forEach(date => {
+      dailyCounts[date] = 0;
+    });
+
+    const addItems = (list: any[]) => {
+      list.forEach(item => {
+        const itemDate = item.created_at || item.createdAt;
+        if (itemDate) {
+          const dateStr = new Date(itemDate).toISOString().split('T')[0];
+          if (dailyCounts[dateStr] !== undefined) {
+            dailyCounts[dateStr]++;
+          }
+        }
+      });
+    };
+
+    addItems(messages);
+    addItems(careers);
+    addItems(internships);
+    addItems(workshops);
+
+    return last7Days.map(date => ({
+      date: new Date(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+      submissions: dailyCounts[date]
+    }));
+  };
+
+  const getDomainPieData = () => {
+    const counts = internships.reduce((acc: any, curr: any) => {
+      const domain = curr.domain || 'Unknown';
+      acc[domain] = (acc[domain] || 0) + 1;
+      return acc;
+    }, {});
+
+    const colors = ['#00E5FF', '#B026FF', '#00FF9D', '#FF5C8A', '#FFC107', '#4CAF50'];
+
+    return Object.keys(counts).map((key, index) => ({
+      name: key,
+      value: counts[key],
+      color: colors[index % colors.length]
     }));
   };
 
@@ -430,6 +484,66 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                         </div>
                       ) : (
                         <div className="text-slate-400 text-sm">No applications received yet.</div>
+                      )}
+                    </div>
+                  </Card>
+                </div>
+
+                {/* Row 2: Response Trend & Domain Breakdown */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                  {/* Submission Trend (Area Chart) */}
+                  <Card className="p-6 border border-slate-100 shadow-sm rounded-2xl bg-white">
+                    <h3 className="font-bold text-lg mb-6 font-[Space_Grotesk]">Submission Trend (Last 7 Days)</h3>
+                    <div className="h-80">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <AreaChart data={getTimelineData()}>
+                          <defs>
+                            <linearGradient id="colorSubmissions" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.4}/>
+                              <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0}/>
+                            </linearGradient>
+                          </defs>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                          <XAxis dataKey="date" stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
+                          <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} />
+                          <Tooltip />
+                          <Area type="monotone" dataKey="submissions" stroke="#8b5cf6" strokeWidth={2.5} fillOpacity={1} fill="url(#colorSubmissions)" />
+                        </AreaChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </Card>
+
+                  {/* Internship Domain Distribution (Pie Chart) */}
+                  <Card className="p-6 border border-slate-100 shadow-sm rounded-2xl bg-white">
+                    <h3 className="font-bold text-lg mb-6 font-[Space_Grotesk]">Internships by Domain</h3>
+                    <div className="h-80 flex items-center justify-center">
+                      {internships.length > 0 ? (
+                        <div className="w-full h-full relative">
+                          <ResponsiveContainer width="100%" height="100%">
+                            <PieChart>
+                              <Pie
+                                data={getDomainPieData()}
+                                cx="50%"
+                                cy="50%"
+                                innerRadius={60}
+                                outerRadius={80}
+                                paddingAngle={5}
+                                dataKey="value"
+                              >
+                                {getDomainPieData().map((entry: any, index: number) => (
+                                  <Cell key={`cell-${index}`} fill={entry.color} />
+                                ))}
+                              </Pie>
+                              <Tooltip />
+                            </PieChart>
+                          </ResponsiveContainer>
+                          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
+                            <span className="text-3xl font-extrabold text-slate-800">{internships.length}</span>
+                            <span className="block text-xs text-slate-400 font-medium">Total</span>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-slate-400 text-sm">No internships received yet.</div>
                       )}
                     </div>
                   </Card>
