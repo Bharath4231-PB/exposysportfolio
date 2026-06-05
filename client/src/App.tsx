@@ -12,7 +12,6 @@ import { FloatingChatbot } from "@/components/FloatingChatbot";
 // Pages
 import Home from "@/pages/Home";
 import Services from "@/pages/Services";
-import About from "@/pages/About";
 import AboutUs from "@/pages/AboutUs";
 import Internship from "@/pages/Internship";
 import Workshop from "@/pages/Workshop";
@@ -25,6 +24,8 @@ import ServiceSoftware from "@/pages/ServiceSoftware";
 import ServiceOutsource from "@/pages/ServiceOutsource";
 import { Route, Switch, useLocation } from 'wouter';
 import AdminDashboard from "@/pages/AdminDashboard";
+import AdminLogin from "@/pages/AdminLogin";
+import { authApi } from '@/services/api';
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -41,17 +42,36 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Synchronize location path with activeSection state
+  useEffect(() => {
+    if (location.startsWith('/admin')) {
+      return;
+    }
+
+    const section = location === '/' ? 'home' : location.slice(1);
+    const validSections = [
+      'home', 'services', 'about', 'about-team', 'about-board',
+      'careers', 'internship', 'workshop', 'contact', 'promotions',
+      'service-ai', 'service-web', 'service-software', 'service-outsource'
+    ];
+
+    if (validSections.includes(section)) {
+      setActiveSection(section);
+    } else {
+      setActiveSection('home');
+    }
+  }, [location]);
+
   const handleNavigate = (section: string) => {
     if (section === 'admin') {
       setLocation('/admin');
+    } else if (section === 'home') {
+      setLocation('/');
     } else {
-      if (location !== '/') {
-        setLocation('/');
-      }
-      setActiveSection(section);
-      // Scroll to top instantly so page transition starts clean
-      window.scrollTo(0, 0);
+      setLocation(`/${section}`);
     }
+    // Scroll to top instantly so page transition starts clean
+    window.scrollTo(0, 0);
   };
 
   const renderSection = () => {
@@ -61,8 +81,9 @@ function App() {
       case 'services':
         return <Services onNavigate={handleNavigate} />;
       case 'about':
+      case 'about-team':
+      case 'about-board':
         return <AboutUs onNavigate={handleNavigate} />;
-
       case 'careers':
         return <Careers onNavigate={handleNavigate} />;
       case 'internship':
@@ -81,10 +102,6 @@ function App() {
         return <ServiceSoftware onNavigate={handleNavigate} />;
       case 'service-outsource':
         return <ServiceOutsource onNavigate={handleNavigate} />;
-      case 'about-team':
-        return <AboutUs onNavigate={handleNavigate} />;
-      case 'about-board':
-        return <AboutUs onNavigate={handleNavigate} />;
       default:
         return <Home onNavigate={handleNavigate} />;
     }
@@ -98,8 +115,20 @@ function App() {
           <TooltipProvider>
             <Toaster />
             <Switch>
+              <Route path="/admin/login">
+                <AdminLogin onNavigate={handleNavigate} />
+              </Route>
               <Route path="/admin">
-                <AdminDashboard onNavigate={handleNavigate} />
+                {() => {
+                  const currentUser = authApi.getCurrentUser();
+                  const isAuth = authApi.isAuthenticated() && currentUser && currentUser.role === 'admin';
+                  if (!isAuth) {
+                    // Redirect to login using setLocation inside render callback
+                    setTimeout(() => setLocation('/admin/login'), 0);
+                    return null;
+                  }
+                  return <AdminDashboard onNavigate={handleNavigate} />;
+                }}
               </Route>
               <Route path="/:section?">
                 {() => (

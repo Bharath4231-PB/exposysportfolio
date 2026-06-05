@@ -52,6 +52,17 @@ const trpcClient = trpc.createClient({
   ],
 });
 
+// Dynamic analytics script injection
+const analyticsEndpoint = import.meta.env.VITE_ANALYTICS_ENDPOINT;
+const websiteId = import.meta.env.VITE_ANALYTICS_WEBSITE_ID;
+if (analyticsEndpoint && websiteId) {
+  const script = document.createElement('script');
+  script.defer = true;
+  script.src = `${analyticsEndpoint}/umami`;
+  script.setAttribute('data-website-id', websiteId);
+  document.head.appendChild(script);
+}
+
 createRoot(document.getElementById("root")!).render(
   <trpc.Provider client={trpcClient} queryClient={queryClient}>
     <QueryClientProvider client={queryClient}>

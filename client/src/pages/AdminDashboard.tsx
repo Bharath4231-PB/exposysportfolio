@@ -30,17 +30,15 @@ import {
 } from 'recharts';
 import { authApi, adminApi } from '@/services/api';
 import { toast } from 'sonner';
+import { useLocation } from 'wouter';
 
 interface AdminDashboardProps {
   onNavigate: (section: string) => void;
 }
 
 export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [, setLocation] = useLocation();
   
   // Tab states
   const [activeTab, setActiveTab] = useState<'overview' | 'messages' | 'careers' | 'internships' | 'workshops' | 'users'>('overview');
@@ -56,14 +54,10 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
     // Check if token exists and user is an admin
     const currentUser = authApi.getCurrentUser();
     if (authApi.isAuthenticated() && currentUser && currentUser.role === 'admin') {
-      setIsAuthenticated(true);
       fetchDashboardData();
     } else {
-      // Clear token if user is logged in but not an admin
-      if (authApi.isAuthenticated()) {
-        authApi.logout();
-      }
-      setLoading(false);
+      authApi.logout();
+      setLocation('/admin/login');
     }
   }, []);
 
@@ -95,36 +89,9 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
     }
   };
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
-    try {
-      const response = await authApi.login({ email, password });
-      if (response.user && response.user.role === 'admin') {
-        setIsAuthenticated(true);
-        toast.success('Successfully logged in as Admin!');
-        fetchDashboardData();
-      } else {
-        authApi.logout();
-        toast.error('Access Denied: Only administrators can access the admin portal.');
-      }
-    } catch (error: any) {
-      console.error(error);
-      const errMsg = error.response?.data?.message || 'Invalid login credentials';
-      toast.error(errMsg);
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   const handleLogout = () => {
     authApi.logout();
-    setIsAuthenticated(false);
-    setMessages([]);
-    setCareers([]);
-    setInternships([]);
-    setWorkshops([]);
-    setUsers([]);
+    setLocation('/admin/login');
   };
 
   // Operations
@@ -238,80 +205,25 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
     }));
   };
 
-  // Render Login Panel
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0a0515] via-[#12082a] to-[#1a1033] py-12 px-4 sm:px-6 lg:px-8">
-        <Card className="w-full max-w-md p-8 bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl rounded-3xl text-white">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-extrabold font-[Space_Grotesk] bg-gradient-to-r from-[var(--gradient-violet)] to-[var(--gradient-cyan)] bg-clip-text text-transparent">
-              Admin Portal
-            </h2>
-            <p className="mt-2 text-sm text-white/60">
-              Sign in to manage messages, applications, and analytics
-            </p>
-          </div>
-          <form className="space-y-6" onSubmit={handleLogin}>
-            <div>
-              <label className="block text-sm font-semibold text-white/80 mb-2">Admin Email</label>
-              <Input
-                type="email"
-                required
-                placeholder="admin@exposys.com"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                className="bg-white/5 border-white/10 text-white placeholder-white/30 rounded-xl focus:border-[var(--gradient-cyan)] focus:ring-[var(--gradient-cyan)]/20"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-white/80 mb-2">Password</label>
-              <Input
-                type="password"
-                required
-                placeholder="••••••••"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                className="bg-white/5 border-white/10 text-white placeholder-white/30 rounded-xl focus:border-[var(--gradient-cyan)] focus:ring-[var(--gradient-cyan)]/20"
-              />
-            </div>
 
-            <Button
-              type="submit"
-              disabled={submitting}
-              className="w-full bg-gradient-to-r from-[var(--gradient-violet)] to-[var(--gradient-cyan)] hover:opacity-95 text-white rounded-xl font-bold py-3 shadow-lg transition-all duration-300"
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Authenticating...
-                </>
-              ) : (
-                'Sign In'
-              )}
-            </Button>
-          </form>
-        </Card>
-      </div>
-    );
-  }
 
   // Render Dashboard
   return (
     <div className="min-h-screen bg-[#fafbff] text-slate-800 flex flex-col md:flex-row">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-slate-900 text-white flex-shrink-0 flex flex-col border-r border-slate-800">
-        <div className="p-6 flex items-center gap-3 border-b border-slate-800">
+      <aside className="w-full md:w-64 bg-white text-slate-800 flex-shrink-0 flex flex-col border-r border-slate-100">
+        <div className="p-6 flex items-center gap-3 border-b border-slate-100">
           <div className="p-2 bg-violet-600 rounded-xl">
             <LayoutDashboard size={20} className="text-white" />
           </div>
-          <span className="font-bold text-lg font-[Space_Grotesk]">Admin Panel</span>
+          <span className="font-bold text-lg font-[Space_Grotesk] text-slate-900">Admin Panel</span>
         </div>
         
         <nav className="flex-1 p-4 space-y-1">
           <button
             onClick={() => setActiveTab('overview')}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-              activeTab === 'overview' ? 'bg-violet-600 text-white shadow-lg shadow-violet-600/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+              activeTab === 'overview' ? 'bg-violet-50 text-violet-600 font-semibold shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
             }`}
           >
             <LayoutDashboard size={18} />
@@ -321,13 +233,13 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
           <button
             onClick={() => setActiveTab('messages')}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-              activeTab === 'messages' ? 'bg-violet-600 text-white shadow-lg shadow-violet-600/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+              activeTab === 'messages' ? 'bg-violet-50 text-violet-600 font-semibold shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
             }`}
           >
             <Mail size={18} />
             <span>Contact Messages</span>
             {messages.length > 0 && (
-              <span className="ml-auto bg-violet-500/20 text-violet-400 px-2 py-0.5 rounded-full text-xs font-semibold">
+              <span className="ml-auto bg-violet-100 text-violet-600 px-2 py-0.5 rounded-full text-xs font-semibold">
                 {messages.length}
               </span>
             )}
@@ -336,13 +248,13 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
           <button
             onClick={() => setActiveTab('careers')}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-              activeTab === 'careers' ? 'bg-violet-600 text-white shadow-lg shadow-violet-600/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+              activeTab === 'careers' ? 'bg-violet-50 text-violet-600 font-semibold shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
             }`}
           >
             <FileUser size={18} />
             <span>Careers</span>
             {careers.length > 0 && (
-              <span className="ml-auto bg-violet-500/20 text-violet-400 px-2 py-0.5 rounded-full text-xs font-semibold">
+              <span className="ml-auto bg-violet-100 text-violet-600 px-2 py-0.5 rounded-full text-xs font-semibold">
                 {careers.length}
               </span>
             )}
@@ -351,13 +263,13 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
           <button
             onClick={() => setActiveTab('internships')}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-              activeTab === 'internships' ? 'bg-violet-600 text-white shadow-lg shadow-violet-600/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+              activeTab === 'internships' ? 'bg-violet-50 text-violet-600 font-semibold shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
             }`}
           >
             <GraduationCap size={18} />
             <span>Internships</span>
             {internships.length > 0 && (
-              <span className="ml-auto bg-violet-500/20 text-violet-400 px-2 py-0.5 rounded-full text-xs font-semibold">
+              <span className="ml-auto bg-violet-100 text-violet-600 px-2 py-0.5 rounded-full text-xs font-semibold">
                 {internships.length}
               </span>
             )}
@@ -366,13 +278,13 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
           <button
             onClick={() => setActiveTab('workshops')}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-              activeTab === 'workshops' ? 'bg-violet-600 text-white shadow-lg shadow-violet-600/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+              activeTab === 'workshops' ? 'bg-violet-50 text-violet-600 font-semibold shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
             }`}
           >
             <CalendarRange size={18} />
             <span>Workshops</span>
             {workshops.length > 0 && (
-              <span className="ml-auto bg-violet-500/20 text-violet-400 px-2 py-0.5 rounded-full text-xs font-semibold">
+              <span className="ml-auto bg-violet-100 text-violet-600 px-2 py-0.5 rounded-full text-xs font-semibold">
                 {workshops.length}
               </span>
             )}
@@ -381,7 +293,7 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
           <button
             onClick={() => setActiveTab('users')}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-              activeTab === 'users' ? 'bg-violet-600 text-white shadow-lg shadow-violet-600/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+              activeTab === 'users' ? 'bg-violet-50 text-violet-600 font-semibold shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
             }`}
           >
             <Users size={18} />
@@ -389,10 +301,10 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
           </button>
         </nav>
 
-        <div className="p-4 border-t border-slate-800">
+        <div className="p-4 border-t border-slate-100">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-rose-400 hover:bg-rose-950/20 hover:text-rose-300 transition-all"
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-rose-500 hover:bg-rose-50 hover:text-rose-600 transition-all"
           >
             <LogOut size={18} />
             <span>Sign Out</span>
