@@ -36,6 +36,34 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerStorageProxy(app);
   registerOAuthRoutes(app);
+  // Proxy REST API requests to backend on port 5000 (excluding tRPC)
+  app.use('/api', (req, res, next) => {
+    if (req.url.startsWith('/trpc')) {
+      return next();
+    }
+
+    // Import http module dynamically
+    import('http').then((http) => {
+      const proxyReq = http.request({
+        host: 'localhost',
+        port: 5000,
+        path: `/api${req.url}`,
+        method: req.method,
+        headers: req.headers
+      }, (proxyRes) => {
+        res.writeHead(proxyRes.statusCode || 200, proxyRes.headers);
+        proxyRes.pipe(res);
+      });
+
+      proxyReq.on('error', (err) => {
+        console.error('Proxy error forwarding REST API call:', err);
+        res.status(502).json({ message: 'Bad Gateway' });
+      });
+
+      req.pipe(proxyReq);
+    }).catch(next);
+  });
+
   // tRPC API
   app.use(
     "/api/trpc",

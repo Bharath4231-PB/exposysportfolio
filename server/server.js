@@ -16,6 +16,12 @@ const app = express();
 // Enable CORS
 app.use(cors());
 
+// Request logging middleware
+app.use((req, res, next) => {
+  console.log(`[REST API Request] ${req.method} ${req.originalUrl}`);
+  next();
+});
+
 // Parse requests
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

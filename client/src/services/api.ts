@@ -1,7 +1,6 @@
 import axios from 'axios';
 
-// The backend port is configured to 5000 in .env. We use localhost:5000 in development.
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || '/api';
 
 const api = axios.create({
   baseURL: API_URL,
