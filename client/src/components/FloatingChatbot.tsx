@@ -14,19 +14,38 @@ export function FloatingChatbot() {
 
   const [isPending, setIsPending] = useState(false);
 
+  const getBotResponse = (userMsg: string): string => {
+    const msg = userMsg.toLowerCase();
+    if (msg.includes("hello") || msg.includes("hi") || msg.includes("hey")) {
+      return "Hello! How can I help you today? I can answer questions about our services, internships, careers, or contact information.";
+    }
+    if (msg.includes("service") || msg.includes("software") || msg.includes("web") || msg.includes("mobile") || msg.includes("app") || msg.includes("development")) {
+      return "Exposys Data Labs offers premium services including:\n\n- **Software Development:** Custom software solutions tailored to your business needs.\n- **Web Development:** High-performance, responsive websites and web applications.\n- **Mobile App Development:** Seamless native and cross-platform mobile apps.";
+    }
+    if (msg.includes("contact") || msg.includes("phone") || msg.includes("email") || msg.includes("address") || msg.includes("location") || msg.includes("where")) {
+      return "You can reach us at:\n\n- **Phone:** +91 7795207065\n- **Email:** hr@exposysdata.com\n- **Address:** 4th floor, YVR Cave, 56, Kakolu Rd, Yelahanka, Rajanukunte, Bengaluru, Karnataka 560064, India";
+    }
+    if (msg.includes("internship") || msg.includes("training") || msg.includes("domain") || msg.includes("student")) {
+      return "We offer high-quality internship programs in multiple domains, including **Web Development**, **Data Science**, **Internet of Things (IoT)**, and **Machine Learning & AI**. You can drop an inquiry through our contact form.";
+    }
+    if (msg.includes("career") || msg.includes("job") || msg.includes("work") || msg.includes("join")) {
+      return "We are always looking for talented individuals to join our team! Please head over to our Careers section or contact us via hr@exposysdata.com to share your resume.";
+    }
+    return "Thank you for reaching out! I'm here to help you learn more about Exposys Data Labs. Feel free to ask about our **services**, **internships**, **careers**, or **contact details**.";
+  };
+
   const handleSend = (content: string) => {
     const newMessages: Message[] = [...messages, { role: "user", content }];
     setMessages(newMessages);
     setIsPending(true);
     
-    // Mock AI response for now since trpc.ai doesn't exist
     setTimeout(() => {
       setMessages(prev => [
         ...prev,
-        { role: "assistant", content: "I'm a placeholder AI response. My backend hasn't been implemented yet!" }
+        { role: "assistant", content: getBotResponse(content) }
       ]);
       setIsPending(false);
-    }, 1000);
+    }, 800);
   };
 
   return (
@@ -59,6 +78,7 @@ export function FloatingChatbot() {
                 messages={messages.filter(m => m.role !== 'system')}
                 onSendMessage={handleSend}
                 isLoading={isPending}
+                height="100%"
               />
             </div>
           </motion.div>

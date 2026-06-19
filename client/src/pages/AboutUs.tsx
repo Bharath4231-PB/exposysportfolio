@@ -1,17 +1,19 @@
+import { useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Mail, Linkedin, Twitter, Users, Target, Lightbulb, ArrowRight, Brain, Cpu, Network, LineChart, Zap, Database, Shield, Wifi, Cloud, Globe, Smartphone } from 'lucide-react';
+import { Mail, Linkedin, Twitter, Users, Target, Lightbulb, ArrowRight, Brain, Cpu, Network, LineChart, Zap, Database, Shield, Wifi, Cloud, Globe, Smartphone, MapPin } from 'lucide-react';
 
 interface AboutUsProps {
   onNavigate: (section: string) => void;
+  activeSection?: string;
 }
 
-export default function AboutUs({ onNavigate }: AboutUsProps) {
+export default function AboutUs({ onNavigate, activeSection }: AboutUsProps) {
   const teamMembers = [
     {
       name: 'Y Vishnuvardhan',
       role: 'Founder & CEO',
-      bio: 'Visionary leader with expertise in AI, Data Science, and Enterprise Solutions. IIT Alumni driving innovation in technology.',
+      bio: 'Visionary leader with expertise in AI, Data Science, and Enterprise Solutions. Driving innovation and steering the organization towards excellence.',
       image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663645096638/DD9Aa597j6bDWzxLdkzoUD/team-member-1-KRriMb49dhKn8gjpBUSKmJ.webp',
       accent: 'var(--gradient-violet)',
     },
@@ -80,6 +82,20 @@ export default function AboutUs({ onNavigate }: AboutUsProps) {
     { number: '100+', label: 'Happy Clients', color: 'var(--gradient-rose)' },
     { number: '10+', label: 'Years Experience', color: 'var(--gradient-emerald)' },
   ];
+
+  useEffect(() => {
+    if (activeSection === 'about-team') {
+      const element = document.getElementById('team');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else if (activeSection === 'about-board') {
+      const element = document.getElementById('board');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }, [activeSection]);
 
   return (
     <div className="w-full">
@@ -192,7 +208,7 @@ export default function AboutUs({ onNavigate }: AboutUsProps) {
       </section>
 
       {/* Team Section */}
-      <section className="py-24 neon-section-bg-alt">
+      <section id="team" className="py-24 neon-section-bg-alt">
         <div className="container">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-4 text-[#1a1033]">Our Core <span className="text-gradient">Team</span></h2>
@@ -262,12 +278,12 @@ export default function AboutUs({ onNavigate }: AboutUsProps) {
         </div>
       </section>
 
-      {/* Contact Board Members */}
-      <section className="py-24 neon-section-bg-alt">
+      {/* Executive Board & Leadership Section */}
+      <section id="board" className="py-24 neon-section-bg-alt">
         <div className="container text-center">
-          <h2 className="text-4xl font-bold mb-6 text-[#1a1033]">Contact Our <span className="text-gradient">Leadership</span></h2>
+          <h2 className="text-4xl font-bold mb-6 text-[#1a1033]">Executive Board & <span className="text-gradient">Leadership</span></h2>
           <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Have questions or want to discuss partnership opportunities? Reach out to our team.
+            Have questions or want to discuss partnership opportunities? Reach out to our board and management team.
           </p>
           <div className="inline-flex items-center gap-3 glass-lg px-8 py-4 rounded-full border border-[var(--gradient-violet)]/10 gradient-border-card">
             <Mail className="text-[var(--gradient-violet)]" size={24} />
@@ -278,7 +294,7 @@ export default function AboutUs({ onNavigate }: AboutUsProps) {
         </div>
       </section>
 
-      {/* Map Section */}
+      {/* Location Section */}
       <section className="py-24 neon-section-bg">
         <div className="container">
           <h2 className="text-4xl font-bold text-center mb-12 text-[#1a1033]">Our <span className="text-gradient">Location</span></h2>

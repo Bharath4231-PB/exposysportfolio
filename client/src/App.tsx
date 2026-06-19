@@ -22,6 +22,9 @@ import ServiceAI from "@/pages/ServiceAI";
 import ServiceWeb from "@/pages/ServiceWeb";
 import ServiceSoftware from "@/pages/ServiceSoftware";
 import ServiceOutsource from "@/pages/ServiceOutsource";
+import Consultancy from "@/pages/Consultancy";
+import Freelancer from "@/pages/Freelancer";
+import FreelanceProjects from "@/pages/FreelanceProjects";
 import { Route, Switch, useLocation } from 'wouter';
 import AdminDashboard from "@/pages/AdminDashboard";
 import AdminLogin from "@/pages/AdminLogin";
@@ -52,7 +55,8 @@ function App() {
     const validSections = [
       'home', 'services', 'about', 'about-team', 'about-board',
       'careers', 'internship', 'workshop', 'contact', 'promotions',
-      'service-ai', 'service-web', 'service-software', 'service-outsource'
+      'service-ai', 'service-web', 'service-software', 'service-outsource',
+      'consultancy', 'freelancer', 'startup-solutions', 'freelance-projects'
     ];
 
     if (validSections.includes(section)) {
@@ -83,7 +87,7 @@ function App() {
       case 'about':
       case 'about-team':
       case 'about-board':
-        return <AboutUs onNavigate={handleNavigate} />;
+        return <AboutUs onNavigate={handleNavigate} activeSection={activeSection} />;
       case 'careers':
         return <Careers onNavigate={handleNavigate} />;
       case 'internship':
@@ -93,7 +97,10 @@ function App() {
       case 'contact':
         return <Contact onNavigate={handleNavigate} />;
       case 'promotions':
+      case 'startup-solutions':
         return <Promotions onNavigate={handleNavigate} />;
+      case 'freelance-projects':
+        return <FreelanceProjects onNavigate={handleNavigate} />;
       case 'service-ai':
         return <ServiceAI onNavigate={handleNavigate} />;
       case 'service-web':
@@ -102,6 +109,10 @@ function App() {
         return <ServiceSoftware onNavigate={handleNavigate} />;
       case 'service-outsource':
         return <ServiceOutsource onNavigate={handleNavigate} />;
+      case 'consultancy':
+        return <Consultancy onNavigate={handleNavigate} />;
+      case 'freelancer':
+        return <Freelancer onNavigate={handleNavigate} />;
       default:
         return <Home onNavigate={handleNavigate} />;
     }

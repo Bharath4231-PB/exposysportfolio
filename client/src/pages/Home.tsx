@@ -24,7 +24,8 @@ export default function Home({ onNavigate }: HomeProps) {
       iconBg: "bg-primary/10",
       iconColor: "text-primary",
       description: "Intelligent automation and predictive systems powered by neural networks.",
-      frameClass: "image-frame-animated"
+      frameClass: "image-frame-animated",
+      link: "service-ai"
     },
     {
       title: "Data Science & Analytics",
@@ -32,7 +33,8 @@ export default function Home({ onNavigate }: HomeProps) {
       iconBg: "bg-primary/10",
       iconColor: "text-primary",
       description: "Extracting actionable insights from complex real-world data streams.",
-      frameClass: "image-frame"
+      frameClass: "image-frame",
+      link: "service-ai"
     },
     {
       title: "Web Development",
@@ -40,7 +42,8 @@ export default function Home({ onNavigate }: HomeProps) {
       iconBg: "bg-primary/10",
       iconColor: "text-primary",
       description: "Scalable, lightning-fast enterprise web applications and SaaS platforms.",
-      frameClass: "image-frame-corners"
+      frameClass: "image-frame-corners",
+      link: "service-web"
     }
   ];
 
@@ -148,25 +151,54 @@ export default function Home({ onNavigate }: HomeProps) {
       </section>
 
       {/* Brand Train (Infinite Marquee) */}
-      <section className="py-12 neon-section-bg-alt backdrop-blur-md overflow-hidden relative z-10">
-        <div className="container mb-6">
-          <p className="text-center text-sm font-semibold text-[var(--muted-foreground)] uppercase tracking-widest">
+      <section className="py-16 neon-section-bg-alt backdrop-blur-md overflow-hidden relative z-10">
+        <div className="container mb-8">
+          <p className="text-center text-sm font-bold text-[var(--muted-foreground)] uppercase tracking-widest">
             Trusted by top enterprises worldwide
           </p>
         </div>
-        <div className="relative w-full flex items-center overflow-hidden py-4">
-          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#f2f8ff] to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#f2f8ff] to-transparent z-10 pointer-events-none" />
-          
-          <div className="animate-scroll-train flex gap-20 items-center whitespace-nowrap">
+        
+        {/* Dual Direction Marquee Train Tracks */}
+        <div className="train-track mb-4">
+          <div className="train-belt">
             {[
-              'Google Cloud', 'Microsoft', 'AWS', 'Cisco', 'Intel', 'Dell', 'HP', 'IBM', 'Infosys', 'Wipro',
-              'Google Cloud', 'Microsoft', 'AWS', 'Cisco', 'Intel', 'Dell', 'HP', 'IBM', 'Infosys', 'Wipro',
-              'Google Cloud', 'Microsoft', 'AWS', 'Cisco', 'Intel', 'Dell', 'HP', 'IBM', 'Infosys', 'Wipro'
-            ].map((brand, idx) => (
-              <span key={idx} className="text-2xl font-bold text-[#c4c9d4] hover:text-gradient transition-all duration-300 cursor-default select-none">
-                {brand}
-              </span>
+              { name: 'Google Cloud', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg', bg: 'rgba(66,133,244,0.08)' },
+              { name: 'Windows', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg', bg: 'rgba(0,188,242,0.08)' },
+              { name: 'AWS', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg', bg: 'rgba(255,153,0,0.08)' },
+              { name: 'Android', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg', bg: 'rgba(143,188,143,0.08)' },
+              { name: 'Oracle', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg', bg: 'rgba(248,0,0,0.08)' },
+              { name: 'Apple', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg', bg: 'rgba(0,0,0,0.06)' },
+              { name: 'Linux', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg', bg: 'rgba(0,0,0,0.04)' },
+              { name: 'RedHat', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redhat/redhat-original.svg', bg: 'rgba(204,0,0,0.08)' }
+            ].map((b, idx) => (
+              <div key={idx} className="train-card" style={{ padding: '12px 24px', minWidth: '170px', height: '60px', border: '1.5px solid #2B2B2B', borderRadius: '14px', background: '#fff' }}>
+                <div className="train-card-icon flex items-center justify-center p-1" style={{ background: b.bg }}>
+                  <img src={b.logo} alt={b.name} className="w-5 h-5 object-contain" />
+                </div>
+                <span className="font-semibold text-sm" style={{ color: '#0F172A' }}>{b.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="train-track">
+          <div className="train-belt train-belt--reverse">
+            {[
+              { name: 'RedHat', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redhat/redhat-original.svg', bg: 'rgba(204,0,0,0.08)' },
+              { name: 'Linux', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg', bg: 'rgba(0,0,0,0.04)' },
+              { name: 'Apple', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg', bg: 'rgba(0,0,0,0.06)' },
+              { name: 'Oracle', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg', bg: 'rgba(248,0,0,0.08)' },
+              { name: 'Android', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg', bg: 'rgba(143,188,143,0.08)' },
+              { name: 'AWS', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg', bg: 'rgba(255,153,0,0.08)' },
+              { name: 'Windows', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg', bg: 'rgba(0,188,242,0.08)' },
+              { name: 'Google Cloud', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg', bg: 'rgba(66,133,244,0.08)' }
+            ].map((b, idx) => (
+              <div key={idx} className="train-card" style={{ padding: '12px 24px', minWidth: '170px', height: '60px', border: '1.5px solid #2B2B2B', borderRadius: '14px', background: '#fff' }}>
+                <div className="train-card-icon flex items-center justify-center p-1" style={{ background: b.bg }}>
+                  <img src={b.logo} alt={b.name} className="w-5 h-5 object-contain" />
+                </div>
+                <span className="font-semibold text-sm" style={{ color: '#0F172A' }}>{b.name}</span>
+              </div>
             ))}
           </div>
         </div>
@@ -220,7 +252,7 @@ export default function Home({ onNavigate }: HomeProps) {
                   </p>
                   <Button 
                     className="rounded-2xl px-8 py-6 text-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1"
-                    onClick={() => onNavigate('services')}
+                    onClick={() => onNavigate(item.link)}
                   >
                     View details
                   </Button>
@@ -244,53 +276,73 @@ export default function Home({ onNavigate }: HomeProps) {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* Freelancing Card */}
-            <TiltCard className="toon-card p-10 flex flex-col h-full hover:-translate-y-3 transition-all duration-400 relative overflow-hidden group hover:shadow-lg">
-              <div className="mb-8 p-5 bg-primary/10 w-fit rounded-2xl group-hover:scale-110 transition-transform">
-                <Rocket className="text-primary" size={40} />
+            <TiltCard className="toon-card p-10 flex flex-col h-full hover:-translate-y-3 transition-all duration-400 relative overflow-hidden group hover:shadow-lg border border-white/10">
+              {/* Background Image & Overlay */}
+              <div 
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" 
+                style={{ backgroundImage: "url('/images/freelance_bg.png')" }} 
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/95 via-[#0F172A]/80 to-[#0F172A]/95" />
+
+              {/* Content */}
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="mb-8 p-5 bg-white/10 w-fit rounded-2xl group-hover:scale-110 transition-transform border border-white/10">
+                  <Rocket className="text-[#A78BFA]" size={40} />
+                </div>
+                <h3 className="text-3xl font-bold mb-4 text-white">Freelance Projects</h3>
+                <p className="text-gray-300 mb-8 text-lg leading-relaxed">
+                  From full-stack web applications to AI-driven tools, we build bespoke solutions tailored perfectly to your specific requirements.
+                </p>
+                <ul className="space-y-4 mb-10 mt-auto">
+                  {['Custom Web & Mobile Apps', 'AI & Machine Learning Models', 'Data Analytics Dashboards', 'E-commerce Platforms'].map((item, idx) => (
+                    <li key={idx} className="flex items-center gap-4">
+                      <CheckCircle2 size={24} className="text-[#A78BFA] flex-shrink-0" />
+                      <span className="text-lg font-medium text-white">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Button 
+                  onClick={() => onNavigate('contact')} 
+                  className="w-full bg-[#6D5EF4] text-white py-6 text-xl mt-4 rounded-2xl font-semibold border-0 hover:bg-[#5C4EE3] shadow-lg shadow-[#6D5EF4]/20"
+                >
+                  Hire Us for Project
+                </Button>
               </div>
-              <h3 className="text-3xl font-bold mb-4 text-foreground">Freelance Projects</h3>
-              <p className="text-muted-foreground mb-8 text-lg leading-relaxed">
-                From full-stack web applications to AI-driven tools, we build bespoke solutions tailored perfectly to your specific requirements.
-              </p>
-              <ul className="space-y-4 mb-10 mt-auto">
-                {['Custom Web & Mobile Apps', 'AI & Machine Learning Models', 'Data Analytics Dashboards', 'E-commerce Platforms'].map((item, idx) => (
-                  <li key={idx} className="flex items-center gap-4">
-                    <CheckCircle2 size={24} className="text-primary flex-shrink-0" />
-                    <span className="text-lg font-medium text-foreground">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <Button 
-                onClick={() => onNavigate('contact')} 
-                className="w-full bg-primary text-primary-foreground py-6 text-xl mt-4 rounded-2xl font-semibold border-0 hover:bg-primary/90"
-              >
-                Hire Us for Project
-              </Button>
             </TiltCard>
             
             {/* Consultancy Card */}
-            <TiltCard className="toon-card p-10 flex flex-col h-full hover:-translate-y-3 transition-all duration-400 relative overflow-hidden group hover:shadow-lg">
-              <div className="mb-8 p-5 bg-primary/10 w-fit rounded-2xl group-hover:scale-110 transition-transform">
-                <Lightbulb className="text-primary" size={40} />
+            <TiltCard className="toon-card p-10 flex flex-col h-full hover:-translate-y-3 transition-all duration-400 relative overflow-hidden group hover:shadow-lg border border-white/10">
+              {/* Background Image & Overlay */}
+              <div 
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" 
+                style={{ backgroundImage: "url('/images/consultancy_bg.png')" }} 
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/95 via-[#0F172A]/80 to-[#0F172A]/95" />
+
+              {/* Content */}
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="mb-8 p-5 bg-white/10 w-fit rounded-2xl group-hover:scale-110 transition-transform border border-white/10">
+                  <Lightbulb className="text-[#3B82F6]" size={40} />
+                </div>
+                <h3 className="text-3xl font-bold mb-4 text-white">IT Consultancy</h3>
+                <p className="text-gray-300 mb-8 text-lg leading-relaxed">
+                  Navigate the complex technology landscape with our expert guidance. We help you make strategic decisions on architecture and tech stacks.
+                </p>
+                <ul className="space-y-4 mb-10 mt-auto">
+                  {['Digital Transformation Strategy', 'Cloud Migration Consulting', 'Architecture Audits', 'Tech Stack Selection'].map((item, idx) => (
+                    <li key={idx} className="flex items-center gap-4">
+                      <CheckCircle2 size={24} className="text-[#3B82F6] flex-shrink-0" />
+                      <span className="text-lg font-medium text-white">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Button 
+                  onClick={() => onNavigate('consultancy')} 
+                  className="w-full bg-[#2563EB] text-white py-6 text-xl mt-4 rounded-2xl font-semibold border-0 hover:bg-[#1D4ED8] shadow-lg shadow-[#2563EB]/20"
+                >
+                  Schedule Consultation
+                </Button>
               </div>
-              <h3 className="text-3xl font-bold mb-4 text-[#1a1033]">IT Consultancy</h3>
-              <p className="text-[var(--muted-foreground)] mb-8 text-lg leading-relaxed">
-                Navigate the complex technology landscape with our expert guidance. We help you make strategic decisions on architecture and tech stacks.
-              </p>
-              <ul className="space-y-4 mb-10 mt-auto">
-                {['Digital Transformation Strategy', 'Cloud Migration Consulting', 'Architecture Audits', 'Tech Stack Selection'].map((item, idx) => (
-                  <li key={idx} className="flex items-center gap-4">
-                    <CheckCircle2 size={24} className="text-primary flex-shrink-0" />
-                    <span className="text-lg font-medium text-foreground">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <Button 
-                onClick={() => onNavigate('contact')} 
-                className="w-full bg-primary text-primary-foreground py-6 text-xl mt-4 rounded-2xl font-semibold border-0 hover:bg-primary/90"
-              >
-                Schedule Consultation
-              </Button>
             </TiltCard>
           </div>
         </div>

@@ -42,14 +42,30 @@ async function startServer() {
       return next();
     }
 
-    // Import http module dynamically
-    import('http').then((http) => {
+    console.log(`[Proxy] Request: ${req.method} ${req.url}, Body:`, req.body);
+
+    // Import http and querystring dynamically
+    Promise.all([import('http'), import('querystring')]).then(([http, querystring]) => {
+      const headers = { ...req.headers };
+      
+      let bodyData: string | Buffer | null = null;
+      if (req.body && Object.keys(req.body).length > 0) {
+        const contentType = req.headers['content-type'] || '';
+        if (contentType.includes('application/json')) {
+          bodyData = JSON.stringify(req.body);
+          headers['content-length'] = String(Buffer.byteLength(bodyData));
+        } else if (contentType.includes('application/x-www-form-urlencoded')) {
+          bodyData = querystring.stringify(req.body);
+          headers['content-length'] = String(Buffer.byteLength(bodyData));
+        }
+      }
+
       const proxyReq = http.request({
         host: 'localhost',
         port: 5000,
         path: `/api${req.url}`,
         method: req.method,
-        headers: req.headers
+        headers: headers
       }, (proxyRes) => {
         res.writeHead(proxyRes.statusCode || 200, proxyRes.headers);
         proxyRes.pipe(res);
@@ -60,7 +76,12 @@ async function startServer() {
         res.status(502).json({ message: 'Bad Gateway' });
       });
 
-      req.pipe(proxyReq);
+      if (bodyData) {
+        proxyReq.write(bodyData);
+        proxyReq.end();
+      } else {
+        req.pipe(proxyReq);
+      }
     }).catch(next);
   });
 

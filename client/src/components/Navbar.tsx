@@ -56,17 +56,17 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
     {
       label: 'R&D',
       dropdown: [
-        { label: 'Startup Solutions', action: 'promotions' },
-        { label: 'Freelance Projects', action: 'contact' },
-        { label: 'Consultancy', action: 'contact' },
+        { label: 'Startup Solutions', action: 'startup-solutions' },
+        { label: 'Freelance Projects', action: 'freelance-projects' },
+        { label: 'Consultancy', action: 'consultancy' },
       ],
     },
     {
       label: 'About',
       dropdown: [
         { label: 'About Us', action: 'about' },
-        { label: 'Team', action: 'about' },
-        { label: 'Executive Board', action: 'about' },
+        { label: 'Team', action: 'about-team' },
+        { label: 'Executive Board', action: 'about-board' },
       ],
     },
     { label: 'Careers', action: 'careers' },
